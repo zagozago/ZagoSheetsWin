@@ -59,9 +59,9 @@
 
 **Abra arquivos de planilhas locais no Google Sheets pelo Windows.** O ZagoSheetsWin é um aplicativo gratuito e de código aberto para Windows, desenvolvido pela **Zagotools** e derivado do [Open in Google](https://github.com/SwatiK425/open-in-google).
 
-**Status: versão estável 1.0.0 — [publicada no GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** O aplicativo publicado mantém o comportamento funcional da base final 0.9.48. A tag da release aponta para o commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. O [registro da release](../../RELEASE_1_0.md) e a [documentação técnica atual](../../README.md) descrevem a versão publicada. Os READMEs em inglês e português brasileiro estão alinhados à 1.0.0; as outras 49 versões por idioma ainda precisam de sincronização editorial.
+**Status: versão estável 1.0.0 — [publicada no GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** O aplicativo publicado mantém o comportamento funcional da base final 0.9.48. A tag da release aponta para o commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. O [registro da release](../../RELEASE_1_0.md) e a [documentação técnica atual](../../README.md) descrevem a versão publicada. Os READMEs em inglês e português brasileiro estão alinhados à 1.0.0; as demais versões por idioma estão sendo sincronizadas na ordem T51.
 
-> Os outros 49 READMEs localizados permanecem como registros históricos até serem atualizados. Para consultar o comportamento atual, limites e restrições de segurança, use o [README em inglês](../../../README.md), este README em português brasileiro e o [índice da documentação atual](../../README.md). A disponibilidade de 51 idiomas na interface não significa que todas as traduções tenham passado por revisão editorial nativa.
+> Os READMEs localizados ainda não sincronizados permanecem como registros históricos; confira o aviso de versão de cada página. Para consultar o comportamento atual, limites e restrições de segurança, use o [README em inglês](../../../README.md), este README em português brasileiro e o [índice da documentação atual](../../README.md). A disponibilidade de 51 idiomas na interface não significa que todas as traduções tenham passado por revisão editorial nativa.
 
 ## Como funciona
 
