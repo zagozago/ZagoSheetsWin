@@ -59,9 +59,9 @@
 
 **Open local spreadsheet files in Google Sheets from Windows.** ZagoSheetsWin is a free, open-source Windows application developed by **Zagotools** and derived from [Open in Google](https://github.com/SwatiK425/open-in-google).
 
-**Status: stable release 1.0.0 — [published on GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** The released application retains the functional behavior of the final 0.9.48 baseline. The release tag points to commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. The [release record](docs/RELEASE_1_0.md) and [current technical documentation](docs/README.md) describe the published version. The English and Brazilian Portuguese READMEs are aligned with 1.0.0; the other 49 language editions still require editorial synchronization.
+**Status: stable release 1.0.0 — [published on GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** The released application retains the functional behavior of the final 0.9.48 baseline. The release tag points to commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. The [release record](docs/RELEASE_1_0.md) and [current technical documentation](docs/README.md) describe the published version. The English and Brazilian Portuguese READMEs are aligned with 1.0.0; other language editions are being synchronized in T51 order.
 
-> The other 49 localized READMEs are retained as historical snapshots until updated. For current behavior, limits and safety restrictions, use this English README, the [Brazilian Portuguese README](docs/i18n/pt/README.md) and the [current documentation index](docs/README.md). Availability of 51 interfaces does not imply that every translation has completed native editorial review.
+> Localized READMEs not yet synchronized are retained as historical snapshots; check each page's version notice. For current behavior, limits and safety restrictions, use this English README, the [Brazilian Portuguese README](docs/i18n/pt/README.md) and the [current documentation index](docs/README.md). Availability of 51 interfaces does not imply that every translation has completed native editorial review.
 
 ## How it works
 
