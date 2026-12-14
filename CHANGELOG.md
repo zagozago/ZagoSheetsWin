@@ -2,14 +2,16 @@
 
 As alterações significativas são registradas aqui em ordem cronológica inversa, seguindo as categorias **Added**, **Changed**, **Fixed**, **Security** e **Known limitations** do [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). As versões anteriores a 1.0.0 são **marcos do desenvolvimento alfa**, não GitHub Releases. Este histórico foi revisado em **24/10/2026** usando commits, código, documentos de fase e metadados do repositório.
 
-**Não há tags de versão nem Releases publicadas no GitHub na consulta de 24/10/2026.** GitHub Actions produz candidatos e artefatos temporários, mas uma execução bem-sucedida não constitui lançamento público nem aceite com Google real. Não confundir versão declarada no código com Release publicada.
+**A 1.0.0 foi publicada em 13/12/2026 (14/12 UTC), com tag v1.0.0.** GitHub Actions produz candidatos e artefatos temporários, mas uma execução bem-sucedida não constitui lançamento público nem aceite com Google real. Não confundir versão declarada no código com Release publicada.
 
-## [Unreleased] — preparação para 1.0.0
+## [1.0.0] — primeiro lançamento público estável, 13/12/2026 (14/12 UTC)
 
-- **Documentation:** consolidar README internacional, guias atuais, histórico, formatos, recuperação, segurança e checklist de homologação.
-- **Pending:** homologar fluxos reais de OAuth/Drive no Windows, compatibilidade de ODS complexos e importações com conversão parcial, validar reparo e seleção de interpretador com conta Google real, revisão editorial dos READMEs internacionais, elegibilidade de licenças e eventual assinatura do instalador.
-- **Not done:** publicar 1.0.0, criar tag ou Release, certificar segurança, afirmar suporte universal a ODS.
-- Alterações de documentação **não** aumentam a versão do aplicativo.
+- Promove o comportamento da 0.9.48 aceito nos testes manuais do mantenedor, sem novas funcionalidades ou mudanças no núcleo de importação, OAuth, backups ou recuperação.
+- Inclui os ajustes finais de alinhamento RTL nas janelas principal e de configurações, ênfase dos painéis de backup e quebra conjunta da última palavra com a seta dos botões.
+- Concilia o histórico de desenvolvimento com a documentação da main, preservando os READMEs em 51 idiomas.
+- Atualiza versão do aplicativo, instalador, catálogo e avisos legais para 1.0.0.
+- Distribuição escolhida: EXE por usuário no GitHub Releases, sem assinatura Authenticode, com SHA-256 e manifesto do build protegido. [Release publicada](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0) no commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`; [Local core](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301) e [distribuição protegida, tentativa 2](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287) aprovados. Registro de aceite: [RELEASE_1_0.md](docs/RELEASE_1_0.md).
+
 
 ## [0.9.48] — candidato alfa, 24/10/2026
 

@@ -59,7 +59,7 @@
 
 **Open local spreadsheet files in Google Sheets from Windows.** ZagoSheetsWin is a free, open-source Windows application developed by **Zagotools** and derived from [Open in Google](https://github.com/SwatiK425/open-in-google).
 
-**Status: alpha — current development candidate 0.9.48. Version 1.0.0 has not been released.** The active application code is on `feature/zagosheetswin`; `main` has historically hosted multilingual documentation and is not the authoritative code branch for alpha builds.
+**Status: stable release 1.0.0 — [published on GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** The released application retains the functional behavior of the final 0.9.48 baseline. The release tag points to commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. This documentation is being reconciled with the stable release; historical alpha references remain pending editorial review.
 
 > Documentation translations are retained as snapshots. For up-to-date behavior, limits and safety restrictions, use this English README and the [current documentation index](docs/README.md). Availability of 51 interfaces does not imply that every translation has completed native editorial review.
 
@@ -78,7 +78,7 @@ There is **no bidirectional synchronization**: subsequent online edits are not c
 
 ## Supported spreadsheet formats
 
-| Input | Current alpha behavior | Important limitations |
+| Input | Current behavior | Important limitations |
 |---|---|---|
 | `.xlsx` | Native Sheets import; eligible local files may be replaced by a shortcut | VBA/macros are not supported; native import does not guarantee visual/functional equivalence |
 | `.xls` | Binary Excel is converted locally to XLSX; some HTML exports named `.xls` are read as tables | Some formulas, values and advanced features can change: successful imports may replace the original; use the backup to recover the original bytes; VBA/macros are not preserved |
@@ -114,7 +114,7 @@ The file input limit remains **20 MiB** (and the normalized upload must also fit
 
 ## Installation and first use
 
-1. Use the [Protected alpha distribution workflow](https://github.com/zagozago/ZagoSheetsWin/actions/workflows/distribution.yml) for a successful, reviewed build of the intended commit. Extract the installer artifact and verify its published checksum/build metadata when supplied. Actions artifacts can expire. There is currently **no stable GitHub Release**.
+1. Download `ZagoSheetsWin-Setup-win-x64.exe` from the [official 1.0.0 Release](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0), with `SHA256SUMS.txt` and `build-info.json`. Verify the published SHA-256 and build metadata. The official protected build is [run 40164076287, attempt 2](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287). The installer is **not Authenticode-signed**; an unknown-publisher or reputation warning may occur. A checksum identifies the bytes against the published reference, not the publisher or absence of malware. Do not disable Windows security features; investigate explicit malware detections separately.
 2. Run `ZagoSheetsWin-Setup-win-x64.exe` on Windows x64. Installation is per-user; it does not require manually editing Windows defaults.
 3. Complete the three-page first-use assistant, including Google authorization through your browser. You do not need to create a Google Cloud project for ordinary distribution builds with the bundled desktop OAuth configuration.
 4. Use **Windows Settings → Apps → Default apps** to select ZagoSheetsWin for the supported extensions you want to open by double-click. The app registers as an option but does not silently change your defaults.
@@ -151,13 +151,14 @@ The Windows application and installer provide **51 language selections**, follow
 - [Documentation index: current vs. historical](docs/README.md)
 - [User guide](docs/USER_GUIDE.md)
 - [Current architecture](docs/ARCHITECTURE_CURRENT.md)
-- [Current alpha baseline and CI evidence](docs/RELEASE_STATUS.md)
+- [Official 1.0 release and acceptance record](docs/RELEASE_1_0.md)
+- [Historical 0.9.48 baseline and CI evidence — editorial update pending](docs/RELEASE_STATUS.md)
 - [Alpha 0.9.36 import review and verified test scope](docs/IMPORT_REVIEW_0936.md)
 - [0.9.44–0.9.48 implementation and UI acceptance record](docs/implementation/final-ui-20261024.md), [0.9.47 translation mapping](docs/implementation/refinement-20261024.md), [0.9.43 backend regression](docs/REGRESSION_0943.md), and [stable-release readiness](docs/PRE_RELEASE_CHECKLIST.md)
 - [Formats and limits](docs/FORMATS_AND_LIMITS.md)
 - [Troubleshooting](docs/TROUBLESHOOTING.md)
 - [Stable-release readiness checklist](docs/PRE_RELEASE_CHECKLIST.md)
-- [Changelog (development milestones, not GitHub Releases)](CHANGELOG.md)
+- [Changelog (stable release and historical development milestones)](CHANGELOG.md)
 - [Contributing](CONTRIBUTING.md)
 - [Historical development records](docs/HISTORY.md)
 
