@@ -1,6 +1,6 @@
 # Arquitetura atual do ZagoSheetsWin
 
-**Base:** `feature/zagosheetswin`, candidato **0.9.48** em 24/10/2026 ([commit e evidências](RELEASE_STATUS.md)). Descrição da **implementação**, não do arquivo histórico [ARCHITECTURE.md](ARCHITECTURE.md), que nasceu como arquitetura-alvo. Não representa auditoria formal de segurança.
+**Base:** versão publicada **1.0.0**, tag `v1.0.0`, SHA `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4` ([commit e evidências](RELEASE_STATUS.md)). Comportamento funcional da 0.9.48 preservado. Descrição da **implementação**, não da arquitetura-alvo histórica [ARCHITECTURE.md](ARCHITECTURE.md). Não é auditoria formal de segurança.
 
 ## Organização do código
 
@@ -59,7 +59,7 @@ LocalPreparation --> GoogleImport --> GoogleDriveClient --> Google Drive API
 
 ## Interpretação de texto e reparo sem alterar documento anterior (0.9.36)
 
-A classe `SpreadsheetFormats` mantém **v1–v4** para CSV/TSV; v2 introduziu 60.000/600.000, v3 100.000/1.000.000 e v4 **100.000/2.000.000**, conservando opções e payloads anteriores. A interpretação de novas importações não é aplicada silenciosamente a operações remotas antigas. A classe `ImportInterpretations` vincula a versão e `TextImportOptions` à identidade local da operação em SQLite; operações antigas com intenção remota conservam v1. `ConversionVerifier` recupera a interpretação da operação antes de comparar valores exportados.
+A classe `SpreadsheetFormats` mantém **v1–v4** para CSV/TSV; v2 introduziu 60.000/600.000, v3 introduziu 100.000/1.000.000 e v4 **100.000/2.000.000**; na 1.0.0 v3 e v4 compartilham os limites de 100.000 registros e 2.000.000 células, conservando opções e payloads anteriores. A interpretação de novas importações não é aplicada silenciosamente a operações remotas antigas. A classe `ImportInterpretations` vincula a versão e `TextImportOptions` à identidade local da operação em SQLite; operações antigas com intenção remota conservam v1. `ConversionVerifier` recupera a interpretação da operação antes de comparar valores exportados.
 
 O reparo explícito usa `BackupRepairSource` para ler **bytes de backup íntegros** com identidade de operação nova (`repair:<uuid>`). `WindowsLauncher.RepairAsync` envia para um documento Google novo via `GoogleImport` e publica resultado como **cópia**, sem alterar o Google Sheets, atalho ou journal anterior. Locks, hash SHA-256 e disponibilidade do backup continuam necessários.
 
@@ -121,7 +121,7 @@ Alterações em identidade, OAuth, schema SQLite, backup, substituição ou pol�
 
 `ConversionVerifier` propaga divergências em **CSV/TSV** antes de publicar o atalho/retirar a fonte; apenas formatos não CSV/TSV podem registrar diferenças como aviso da política de 0.9.33. O XLSX de conferência de texto tem XML por aba até 128 MiB e ZIP expandido até 160 MiB, mantendo outros formatos nos tetos anteriores. `GoogleRetry` permite retentativas controladas para erros de leitura 403 com motivos `rateLimitExceeded`/`userRateLimitExceeded`, 429 e 5xx, mas não faz novo POST de criação às cegas.
 
-**Evidência atual:** [Local core #39346495162](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) e [Protected alpha distribution #39346495298](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) concluíram com **sucesso no mesmo SHA `9fbec2a`**. Isso não comprova importações no Google real.
+**Evidência histórica da 0.9.43:** [Local core #39346495162](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) e [Protected alpha distribution #39346495298](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) concluíram com **sucesso no mesmo SHA `9fbec2a`**. Isso não comprova importações no Google real.
 
 
 ## Otimizações e interface implementadas desde a 0.9.43
@@ -130,7 +130,7 @@ Alterações em identidade, OAuth, schema SQLite, backup, substituição ou pol�
 - Bytes do snapshot passaram a um buffer **único e de tamanho exato** no upload; verificações de pasta Google existente foram deduplicadas, sem segundo GET da mesma pasta.
 - Upload com confirmação incerta faz até **duas reconsultas limitadas e read-only** ao marcador de operação existente. **Não** gera novo POST de criação ou nova sessão. ACKs registram apenas o status HTTP numérico.
 - `ProcessingForm` trata `OutOfMemoryException` por caminho simplificado de finalização com **Fechar**, sem serializar diagnóstico ou construir controles adicionais. A memória disponível ainda limita operações paralelas.
-- `LauncherForm` mantém borda fixa e minimizar, bloqueia maximização/redimensionamento; suas dimensões atuais são `ClientSize = (540,190)` na 0.9.48. A referência `(500,192)` pertence apenas ao histórico da 0.9.43 e não ao último layout.
+- `LauncherForm` mantém borda fixa e minimizar, bloqueia maximização/redimensionamento; a dimensão inicial é `ClientSize = (540,190)` na 1.0.0 (com ajustes de DPI e altura por idioma). A referência `(500,192)` pertence apenas ao histórico da 0.9.43 e não ao último layout.
 
 ## Pendências independentes e interface WinForms 0.9.44–0.9.48
 
@@ -142,6 +142,6 @@ Alterações em identidade, OAuth, schema SQLite, backup, substituição ou pol�
 
 `RecoveryForm` ajusta largura lateral, barra dentro do cartão, tipografia do corpo, prefixos enfatizados e seta de **Mais ações** ligada visualmente à palavra final. O parser/idiomas das mensagens não foi alterado nessa formatação. O instalador usa arte oficial recriada em `branding/Build-WizardArt.ps1`, mantendo créditos/licenças externos. Mensagens de erro ajustam altura segundo o contexto gráfico sem mudar controles.
 
-**Hotfix RTL no commit `08dbced`:** `InsetFlowLayoutPanel` preserva os recuos físicos de ações em `LauncherForm` e `SetupForm` mesmo quando o fluxo é espelhado. A verificação nativa exige ambos os insets; painéis de outros formulários não são alterados por essa lógica. **Nenhuma mudança de importação ou backup decorre desse hotfix.** Confirmar o resultado do CI do commit antes de classificá-lo como validado.
+**Hotfix RTL no commit `08dbced`:** `InsetFlowLayoutPanel` preserva os recuos físicos de ações em `LauncherForm` e `SetupForm` mesmo quando o fluxo é espelhado. A verificação nativa exige ambos os insets; painéis de outros formulários não são alterados por essa lógica. **Nenhuma mudança de importação ou backup decorre desse hotfix.** O [CI do hotfix](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40126683024) foi aprovado; o código está incluído na 1.0.0, cujo CI e build protegido passaram no SHA da tag.
 
 Fontes primárias: [0.9.47](implementation/refinement-20261024.md), [0.9.48](implementation/final-ui-20261024.md), [estado de CI](RELEASE_STATUS.md) e [CHANGELOG](../CHANGELOG.md).

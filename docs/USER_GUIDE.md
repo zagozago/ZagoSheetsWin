@@ -1,6 +1,6 @@
 # Manual do usuário — ZagoSheetsWin
 
-**Status:** documentação do comportamento implementado na 0.9.48, ainda em fase alfa. Veja a [referência central de versão e evidências](RELEASE_STATUS.md). Os procedimentos usam português técnico claro; nomes de botões podem variar conforme o idioma.
+**Status:** manual técnico da versão estável **1.0.0**, publicada em 13/12/2026, com comportamento funcional da 0.9.48. Veja [estado da versão e evidências](RELEASE_STATUS.md). Os procedimentos usam português técnico claro; nomes dos botões podem variar conforme o idioma.
 
 ## 1. O que o aplicativo faz
 
@@ -10,24 +10,24 @@ O ZagoSheetsWin abre planilhas locais no Google Sheets. O programa importa um ar
 
 ### Atenção: alterações na conversão podem afetar dados
 
-Desde a 0.9.33, **uma importação concluída pode substituir o arquivo original por um atalho mesmo que fórmulas, valores, estilos ou outros recursos não possam ser comprovados como idênticos ao original**. Essa situação não força mais, por si só, a importação como cópia. O backup preserva os bytes do arquivo original, mas **não corrige o documento convertido no Google Sheets**. Confira a planilha no navegador. Para manter o original na pasta, ative **Importar como cópia antes de abrir**.
+Na 1.0.0, **para formatos não textuais (como XLS/ODS), uma importação concluída pode substituir o original por um atalho mesmo quando a equivalência de fórmulas, valores ou estilos não é comprovada**. Para **CSV/TSV**, uma divergência de valores detectada na conferência impede a substituição. Essa situação não força mais, por si só, a importação como cópia. O backup preserva os bytes do arquivo original, mas **não corrige o documento convertido no Google Sheets**. Confira a planilha no navegador. Para manter o original na pasta, ative **Importar como cópia antes de abrir**.
 
 Quando houver substituição concluída, o programa mostra uma confirmação **depois** da operação: ela informa que o original virou atalho e permite abrir **Backups**. Marque **Não mostrar novamente** para ocultar confirmações futuras; a preferência é persistente. O programa impede que duas confirmações fiquem sobrepostas. Essa confirmação **não** é pedido de autorização para cada arquivo.
 
 ## 2. Pré-requisitos
 
-- Windows compatível em computador x64, navegador padrão e conexão com a Internet.
+- Windows 11 x64, navegador padrão e conexão com a Internet.
 - Uma conta Google que possa autorizar o aplicativo e utilizar Google Drive.
 - Espaço suficiente no disco para backup e arquivos temporários.
 - Arquivo local de um destes tipos: `.xlsx`, `.xls`, `.ods`, `.csv` ou `.tsv`.
 
-Use cópias de teste durante a fase alfa. Não presuma que fórmulas, gráficos, formatação ou macros terão correspondência integral no Google Sheets.
+Use cópias de teste para conhecer o comportamento, especialmente em conversões complexas. Não presuma que fórmulas, gráficos, formatação ou macros terão correspondência integral no Google Sheets.
 
 ## 3. Instalar
 
-1. Abra a [execução de distribuição alfa](https://github.com/zagozago/ZagoSheetsWin/actions/workflows/distribution.yml) aprovada para o commit que deseja testar.
-2. Obtenha o artefato `ZagoSheetsWin-Setup-win-x64`; verifique o checksum e metadados disponibilizados para o pacote. O artefato pode exigir login e pode expirar.
-3. Extraia o ZIP e execute `ZagoSheetsWin-Setup-win-x64.exe`.
+1. Abra a [Release oficial 1.0.0](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).
+2. Baixe `ZagoSheetsWin-Setup-win-x64.exe`, `SHA256SUMS.txt` e `build-info.json`. Compare o SHA-256 do EXE com o checksum publicado (no PowerShell: `Get-FileHash .\ZagoSheetsWin-Setup-win-x64.exe -Algorithm SHA256`). Confira a versão e o commit no manifesto.
+3. Execute o EXE. O instalador não tem assinatura Authenticode (`NotSigned`); avisos de publicador desconhecido/reputação podem ocorrer. Não desative a proteção do Windows; detecções explícitas de malware devem ser investigadas. O hash não comprova identidade do publicador nem ausência de malware.
 4. Escolha o idioma no seletor do instalador. O aplicativo conserva essa escolha explícita.
 5. Complete o assistente de primeira utilização de **três páginas**, incluindo a conexão da conta Google.
 6. No Windows, abra **Configurações → Aplicativos → Aplicativos padrão** e escolha ZagoSheetsWin para as extensões desejadas.
@@ -62,7 +62,7 @@ O programa lê o conteúdo antes de decidir o separador. Ele reconhece **vírgul
 
 Quando houver **ambiguidade**, o programa apresenta uma janela de interpretação para escolher delimitador e codificação **somente para aquela tentativa**. Isso não reintroduz um seletor global em Opções avançadas. O conteúdo é importado como **texto literal**, sem executar fórmulas.
 
-Os limites atuais de CSV/TSV v4 são **100.000 registros lógicos, 2.000.000 células, 1.000 colunas e 20 MiB por arquivo/payload**, além de 32.767 caracteres/célula. Células vazias contam. Interpretadores antigos mantêm seus próprios limites. A contagem de registros é **lógica**, ou seja, um campo com quebra de linha dentro de aspas não representa necessariamente outro registro. Os outros formatos mantêm os limites anteriores quando aplicáveis.
+Os limites atuais de CSV/TSV v4 são **100.000 registros lógicos, 2.000.000 células, 1.000 colunas e 20 MiB por arquivo/payload**, além de 32.767 caracteres/célula. Células vazias contam. As versões v1/v2 mantêm limites menores; v3 e v4 usam o mesmo teto atual de linhas/células, preservando a interpretação e o payload vinculados a operações antigas. A contagem de registros é **lógica**, ou seja, um campo com quebra de linha dentro de aspas não representa necessariamente outro registro. Os outros formatos mantêm os limites anteriores quando aplicáveis.
 
 Se um erro permanente exigir corrigir o arquivo, salve a correção e depois tente novamente. Não repita automaticamente uma importação com erro estrutural antes de editar a fonte.
 
@@ -132,7 +132,7 @@ O aplicativo, o instalador, as janelas nativas, as extensões de planilha associ
 
 ## 10. Atualização e desinstalação
 
-Atualize instalando uma versão posterior aprovada. **Não apague configuração, registros SQLite, backups ou autorizações como forma de atualizar.** Versões antigas podem ser bloqueadas por incompatibilidade de estado. Na desinstalação, o aplicativo remove seus arquivos e registros de integração próprios, preservando por padrão o estado local, os backups, atalhos do usuário e documentos Google. Não há atualização automática assinada confirmada nesta fase.
+Atualize instalando uma versão posterior aprovada. **Não apague configuração, registros SQLite, backups ou autorizações como forma de atualizar.** Versões antigas podem ser bloqueadas por incompatibilidade de estado. Na desinstalação, o aplicativo remove seus arquivos e registros de integração próprios, preservando por padrão o estado local, os backups, atalhos do usuário e documentos Google. Use o novo instalador oficial disponibilizado em GitHub Releases; não há atualização automática assinada confirmada.
 
 ## 11. Privacidade, direitos e suporte
 
@@ -143,7 +143,7 @@ Links: [Privacidade](https://zagotools.top/legal.html#privacidade), [Termos](htt
 Licença MIT. Projeto derivado de [Open in Google](https://github.com/SwatiK425/open-in-google), de Swati K; atribuição preservada em `LICENSE` e `ATTRIBUTION.md`.
 
 
-## Evolução da importação desde 0.9.38 (comportamento preservado na 0.9.48)
+## Evolução da importação desde 0.9.38 (comportamento preservado na 1.0.0)
 
 **CSV/TSV:** o leitor v4 admite cabeçalho opcional, coluna única válida, aspas/multilinhas, dica `sep=` na primeira linha exata e quatro separadores. Ambiguidade genuína mostra **Escolher separador**, com prévia local de 3 linhas e 12 colunas. O teto chegou a **2 milhões de células**, até **100.000 registros lógicos**, mas respeita 20 MiB de origem/payload e 1.000 colunas. A versão da interpretação de operações antigas é preservada.
 
@@ -160,7 +160,7 @@ Licença MIT. Projeto derivado de [Open in Google](https://github.com/SwatiK425/
 
 - A preparação de bytes do snapshot utiliza um buffer de tamanho exato, reduzindo duplicações de memória durante o envio. Isso **não** elimina limitações físicas de RAM nem garante sucesso com qualquer número de arquivos.
 - Se ocorrer falta de memória, a interface tenta apresentar a falha em modo simplificado, com botão **Fechar**, evitando gerar diagnósticos/controles de retry que poderiam exigir mais memória. Não exclua o arquivo original nem os backups para contornar esse erro.
-- A janela principal **não pode ser redimensionada ou maximizada**, mas ainda pode ser minimizada. A janela inicial foi posteriormente refinada: no código **0.9.48**, a área cliente da Home é **540×190 px**, com tamanho fixo, minimização disponível e sem maximização/redimensionamento. Não confundir com a dimensão histórica 500×192 px da 0.9.43.
+- A janela principal **não pode ser redimensionada ou maximizada**, mas ainda pode ser minimizada. A janela inicial foi posteriormente refinada: no código **1.0.0**, a área cliente inicial da Home é **540×190 px** antes de ajustes de DPI e altura por idioma, com tamanho fixo, minimização disponível e sem maximização/redimensionamento. Não confundir com a dimensão histórica 500×192 px da 0.9.43.
 - Uma pasta existente do Google é validada em uma única consulta quando possível; em resposta remota incerta o aplicativo reconsulta o marcador, sem subir o arquivo novamente às cegas.
 - A execução protegida [#39346495298](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) e o CI [#39346495162](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) passaram no commit `9fbec2a`. **Testes locais e builds aprovados não substituem validação no Google real.**
 

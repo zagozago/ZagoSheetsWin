@@ -1,6 +1,6 @@
-# Diagnostics, trashed associations and safe repair (current through 0.9.48)
+# Diagnostics, trashed associations and safe repair (current through 1.0.0)
 
-**Updated 18 October 2026.** For the alpha 0.9.36 implementation evidence see [IMPORT_REVIEW_0936.md](IMPORT_REVIEW_0936.md). The older trashed-association behavior described below remains relevant; new interpretation/revalidation rules must also be considered.
+**Historical baseline: 18 October 2026; reviewed against stable 1.0.0 on 13 December 2026.** The functional behavior of 0.9.48 is preserved in the published release. See [release status](RELEASE_STATUS.md). For the alpha 0.9.36 implementation evidence see [IMPORT_REVIEW_0936.md](IMPORT_REVIEW_0936.md). The older trashed-association behavior described below remains relevant; new interpretation/revalidation rules must also be considered.
 
 ## Opening a local spreadsheet
 
@@ -35,7 +35,7 @@ O diagnóstico conserva razões de falha de cota separadas de acesso a arquivo. 
 
 Nas leituras Google, retries controlados aceitam motivos 403 `rateLimitExceeded`/`userRateLimitExceeded` e regras 429/5xx, com limite de `Retry-After`; não repetir POST de criação. Mensagens de API brutas e planilhas continuam fora do JSONL. O diagnóstico da tentativa continua distinto do histórico geral.
 
-**Estado da distribuição vigente:** [Local core #39346495162](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) e [Protected alpha distribution #39346495298](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) passaram em `9fbec2a`. Falhas das execuções de 0.9.42 são históricas; nenhum workflow comprova sozinho importação com Google real.
+**Estado histórico da distribuição 0.9.43:** [Local core #39346495162](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) e [Protected alpha distribution #39346495298](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) passaram em `9fbec2a`. Falhas das execuções de 0.9.42 são históricas; nenhum workflow comprova sozinho importação com Google real.
 
 ## Upload incerto e falha de memória (0.9.43)
 
@@ -50,3 +50,7 @@ Em `OutOfMemoryException`, o `ProcessingForm` usa a mensagem terminal pré-calcu
 `SpreadsheetOpening.AcquireAsync` adquire lock de invocação por origem, incluindo retentativas de rede; candidatos pendentes pré-existentes só são reconhecidos quando a abertura foi realmente independente e não concorreu com outra. O sistema primeiro tenta reconciliar/retomar a intenção remota anterior. Só a comprovação segura de documento antigo ausente admite nova importação, mantendo backup, associação e histórico anteriores. Uma resposta ambígua, falha de permissão, rede, outra abertura concorrente ou retry no mesmo clique não autoriza duplicidade.
 
 O acabamento 0.9.45–0.9.48 é de interface; não modifica a política de sanitização de logs. A seleção de backups espelha `SelectedItems` com checkboxes; o spinner de seleção não confere direito de remover pendentes ou modificar `CleanupState`.
+
+## Referência vigente — 1.0.0
+
+As regras acima permanecem aplicáveis à versão publicada; não houve mudança funcional na promoção de 0.9.48. Consulte [estado da versão](RELEASE_STATUS.md) e [solução de problemas](TROUBLESHOOTING.md) para o pacote oficial e as limitações atuais.

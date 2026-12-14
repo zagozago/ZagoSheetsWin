@@ -1,6 +1,6 @@
-# ZagoSheetsWin 1.0 — preparação e conferência
+# ZagoSheetsWin 1.0.0 — preparação, aceite e publicação
 
-Data: 2026-10-25. Distribuição decidida pelo mantenedor: EXE tradicional, por usuário, no GitHub Releases, sem assinatura Authenticode. Microsoft Store/MSIX fica fora deste lançamento. O site é tratado separadamente pelo mantenedor.
+Preparação registrada em 2026-10-25. **Release publicada em 13/12/2026 (14/12 às 00:31:42 UTC)**: [v1.0.0](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0). Distribuição decidida pelo mantenedor: EXE tradicional, por usuário, no GitHub Releases, sem assinatura Authenticode. Microsoft Store/MSIX fica fora deste lançamento. O site é tratado separadamente pelo mantenedor.
 
 ## Base e escopo
 
@@ -19,9 +19,9 @@ Data: 2026-10-25. Distribuição decidida pelo mantenedor: EXE tradicional, por 
 - [ ] Conferir o eventual alerta explícito de malware reportado anteriormente: não atribuí-lo automaticamente à ausência de assinatura. Não recomendar desativar segurança.
 - [x] Registrar limitações: CI usa Google simulado; aceite funcional Google/Windows real é do mantenedor. O fixture de upgrade do CI usa versão antiga sintética do instalador e não substitui evidência manual de upgrade da instalação anterior real.
 - [x] Consolidar main com o commit aprovado, sem reescrever histórico.
-- [ ] Criar tag v1.0.0 exatamente em 4a69b10bdad5aeff52dbd316fa45377c77eeb4c4, não no commit documental posterior.
-- [ ] Preparar Release com EXE, SHA256SUMS.txt e build-info.json. Não recompilar após calcular os hashes.
-- [ ] Aprovação final do mantenedor para tornar a Release pública, depois da conferência dos artefatos.
+- [x] Criar tag v1.0.0 exatamente em 4a69b10bdad5aeff52dbd316fa45377c77eeb4c4, não no commit documental posterior.
+- [x] Preparar Release com EXE, SHA256SUMS.txt e build-info.json. Não recompilar após calcular os hashes.
+- [x] Publicação confirmada no GitHub: Release estável, não rascunho nem pré-release, com os três ativos. O aceite manual do mantenedor está registrado abaixo.
 
 ## Aceite e evidências finais
 
@@ -38,13 +38,13 @@ O mantenedor confirmou nesta conversa que a etapa 3 (validar o instalador final)
 - Licenças/atribuições e bibliotecas de runtime conferidas no payload publicado.
 - A main recebeu o commit validado por fast-forward. Esta atualização documental posterior não muda o pacote validado nem deve provocar recompilação para a Release.
 
-## Preparação da Release
+## Registro histórico da preparação da Release (antes da publicação)
 
 Título: **ZagoSheetsWin 1.0.0**. Tag: **v1.0.0** no commit do produto acima. Manter como **rascunho** nesta etapa; publicação pública depende da etapa 5.
 
 Anexar os três arquivos extraídos do artifact 12603339053: `ZagoSheetsWin-Setup-win-x64.exe`, `SHA256SUMS.txt` e `build-info.json`. Não usar o artifact ZagoSheetsWin-win-x64 de CI comum, não recompilar e não substituir os bytes homologados. Antes de publicar, reconferir hash dos anexos. O alerta histórico explícito de malware continua sem diagnóstico conclusivo e deve ser distinguido de publicador desconhecido.
 
-## Notas da Release — prontas para o rascunho
+## Notas da Release — minuta histórica
 
 Primeira versão pública estável do ZagoSheetsWin para Windows 11 x64. Abre XLSX, XLS, ODS, CSV e TSV no Google Sheets, com configuração inicial e interface em 51 idiomas.
 
@@ -55,3 +55,8 @@ Instalador por usuário, sem assinatura Authenticode (NotSigned). Avisos de publ
 Arquivos esperados: ZagoSheetsWin-Setup-win-x64.exe, SHA256SUMS.txt e build-info.json. O manifesto identifica o commit e a execução do build oficial. Atualizações são feitas com novo instalador oficial. Desinstalação preserva dados de recuperação e não apaga documentos Google.
 
 Licença MIT, com atribuições e licenças de terceiros incluídas no pacote. Somente escopo Google drive.file; tokens locais protegidos por DPAPI, planilhas enviadas diretamente ao Google.
+
+
+## Publicação confirmada — atualização de 13/12/2026
+
+A [Release estável v1.0.0](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0) está publicada. A tag aponta para `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`, conforme previsto. Os três anexos estão presentes e o EXE tem 44.258.633 bytes e digest GitHub `sha256:115ea5d85453850cd840ca648964879e225bcc1bf707737a179a5eda2691533d`, igual ao SHA-256 registrado no aceite. Esta revisão comparou metadados, sem baixar novamente o binário. A `main` incorporou o PR #13 de documentação após a publicação. Nenhuma atualização documental altera os bytes do pacote, a tag ou os resultados do build. O alerta histórico de malware segue sem diagnóstico conclusivo; o status NotSigned é uma decisão de distribuição, não evidência de que um alerta seja falso positivo.

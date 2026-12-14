@@ -1,6 +1,8 @@
-# Auditoria e consolidação documental — preparação 1.0.0
+# Auditoria e consolidação documental — da preparação à publicação da 1.0.0
 
 **Revisão inicial:** 15/10/2026; **atualização:** 17/10/2026. **Base de código inicial:** `feature/zagosheetswin` commit `6a019318f64c1068ebd5ece4932320535b24f629`. **Base da atualização 0.9.35:** `9929524e67fea42c8940ae27b41f80963479c490`. **Base verificada 0.9.37 (18/10/2026):** `f58b630263cdee07e473a54ee40ff6d3beafe4f6`. **Base 0.9.42 (19/10 UTC):** `c1dc8a501209ce37d1f65c141ad30498146296af` (CI Windows vermelho naquela execução). **Base 0.9.43:** `9fbec2add18c012012405b56a333f6e49248a6e5`, CI/distribuição aprovados. **Base atual 0.9.48:** `08dbced61ed6395534ed6daeff6cf23342c5a4a9`, hotfix RTL com CI próprio iniciado; distribuição anterior validada em outro SHA. **README internacional:** `main` commit `057ef77e0e79af197bb2c6c3f7b28fee1b8c0b02`. **Forma de entrega:** branch isolada e PR para a branch de desenvolvimento; **sem publicar tag/Release 1.0.0**.
+
+**Atualização após publicação (13/12/2026):** a [1.0.0](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0) está publicada na tag `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. A base funcional 0.9.48 não mudou; o PR #13 foi integrado à main. Os registros a seguir descrevem as revisões históricas de outubro, não o estado atual do lançamento. [Estado vigente](RELEASE_STATUS.md) e [aceite](RELEASE_1_0.md).
 
 ## Constatações e decisões
 
@@ -96,3 +98,10 @@ A versão manteve importações paralelas entre arquivos diferentes e os limites
 ### Hotfix RTL — evidência concluída e seguimento
 
 A [validação técnica específica](implementation/rtl-insets-20261024.md) foi adicionada à branch de produto pelo commit documental `ee09a90`. O [Local core #40126683024](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40126683024) do código `08dbced` passou em Windows e Linux com checagens físicas de botões, painéis e linhas de ação em cinco locales RTL, preservando todos os 51 idiomas. O commit `df01b85` só alterou comentário do workflow. A distribuição protegida correspondente ainda aguarda aprovação; não inferir entrega final por esta aprovação de CI.
+
+## Revisão técnica pós-publicação — 1.0.0
+
+- Comparação da 0.9.48 com a tag confirmou que a promoção alterou apenas versão, recursos gerados, documentação, comentário de workflow e avisos, sem alteração funcional. CI e distribuição final aprovados no SHA da tag; digest publicado coincide com o registro de aceite.
+- Corrigidas duas divergências documentais confirmadas no código: `ConversionVerifier` propaga diferenças de valores de CSV/TSV, enquanto formatos não textuais podem ter advertência de fidelidade parcial; `SpreadsheetFormats` usa 100.000 registros/2.000.000 células para v3 e v4 (v3 originalmente tinha 1.000.000), preservando as respectivas interpretações/payloads. A Home inicia com área cliente 540×190 antes dos ajustes.
+- Instalação deve partir de GitHub Releases, não de artefatos temporários de Actions. EXE NotSigned; detecção histórica de malware ainda sem diagnóstico. Testes simulados e aceite geral não comprovam todos os casos reais. Nenhuma nova análise antimalware ou validação HTTP do site foi realizada.
+- A revisão de PT/EN, os 49 idiomas restantes e a auditoria editorial completa ficam para etapas posteriores; arquivos de produto, catálogos de interface, tag e pacote não mudam nesta entrega.
