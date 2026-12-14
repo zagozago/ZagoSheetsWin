@@ -57,164 +57,115 @@
 
 </details>
 
-**Open local spreadsheet files directly in Google Sheets from Windows.**
+**Open local spreadsheet files in Google Sheets from Windows.** ZagoSheetsWin is a free, open-source Windows application developed by **Zagotools** and derived from [Open in Google](https://github.com/SwatiK425/open-in-google).
 
-ZagoSheetsWin is a lightweight Windows application that turns opening a local spreadsheet into a simple workflow:
+**Status: stable release 1.0.0 — [published on GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** The released application retains the functional behavior of the final 0.9.48 baseline. The release tag points to commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. This documentation is being reconciled with the stable release; historical alpha references remain pending editorial review.
 
-**double-click the file → upload and convert → open in Google Sheets**
+> Documentation translations are retained as snapshots. For up-to-date behavior, limits and safety restrictions, use this English README and the [current documentation index](docs/README.md). Availability of 51 interfaces does not imply that every translation has completed native editorial review.
 
-After a successful import, ZagoSheetsWin can replace the original local file with an Internet shortcut (`.url`) pointing to the Google Sheets document, while keeping a recoverable local backup of the original file.
+## How it works
 
-The goal is simple: make Google Sheets feel like a native Windows application for opening spreadsheet files.
+With a Google account authorized and a supported file type associated in Windows, open a spreadsheet through the app or double-click it:
 
-## What it does
+1. ZagoSheetsWin validates the local file and creates a recoverable backup.
+2. The app imports and converts the file through the official Google Drive API into a native Google Sheets document.
+3. When replacement is allowed and verified, the app creates a `.url` Internet shortcut **in the original folder** and retires the original file there. The recoverable backup remains in the app's private local storage.
+4. The browser opens the Google Sheets document. Later opening that same shortcut goes straight to the remote document without another upload.
 
-ZagoSheetsWin integrates spreadsheet files with Windows and Google Sheets.
+Replacement depends on **user preferences and safety checks**. For **CSV/TSV**, differences in the Google-exported cell values **block replacement**. For **XLS/ODS and other supported non-text conversions**, full spreadsheet fidelity is not guaranteed: when the required integrity and remote checks pass, complex formulas, values or features whose equivalence cannot be proved may be converted and the original file may still be replaced with a shortcut. The **verified local backup** is how you recover the original bytes. **Check the result in Google Sheets**, especially when using XLS or ODS. Choose **Import as copy** before opening the file if you want to keep the original in place. Synchronization/network protections or fatal validation failures may still preserve the original or block the operation. A Windows file marked **read-only** may block removal: the app reports an error and preserves the source and existing backup.
 
-When you open a supported local file, the application can:
+There is **no bidirectional synchronization**: subsequent online edits are not copied back into the original Excel/ODS/CSV/TSV file or its original backup. ZagoSheetsWin does not silently overwrite a remote Google Sheets document after the local file changes.
 
-- detect and validate the spreadsheet;
-- create a recoverable backup;
-- upload it directly to Google Drive using Google's official APIs;
-- convert it to a native Google Sheets document;
-- open the resulting spreadsheet in your default browser;
-- create a local `.url` shortcut to the Google document;
-- avoid uploading the same file again on subsequent opens.
+## Supported spreadsheet formats
 
-No manual Drive upload. No browser navigation. No repeated conversion workflow.
+| Input | Current behavior | Important limitations |
+|---|---|---|
+| `.xlsx` | Native Sheets import; eligible local files may be replaced by a shortcut | VBA/macros are not supported; native import does not guarantee visual/functional equivalence |
+| `.xls` | Binary Excel is converted locally to XLSX; some HTML exports named `.xls` are read as tables | Some formulas, values and advanced features can change: successful imports may replace the original; use the backup to recover the original bytes; VBA/macros are not preserved |
+| `.ods` | Real OpenDocument packages are checked and imported using the original ODS bytes; sparse empty trailing cells are handled without expanding them in memory | Complex formulas, dates, styles and merges may change despite successful replacement; invalid/renamed HTML `.ods` is rejected; end-to-end Google validation remains pending |
+| `.csv` | Strict parser v4 with comma/semicolon/TAB/pipe, `sep=` first-line hint, single-column/headerless text and literal cells | Real ambiguity prompts contextual choice and preview; unsafe quoting/irregular width is rejected; remotely exported values must match for replacement |
+| `.tsv` | Text import with quoted/multiline fields and versioned interpretation | One-column TSV can be valid; confirmed mismatched values block replacement; legacy remote sessions keep their parser/payload |
 
-## Supported formats
+The file input limit remains **20 MiB** (and the normalized upload must also fit). For **new CSV/TSV v4 imports**, limits are **100,000 logical rows, 2,000,000 cells and 1,000 columns**; historical parser versions retain their original limits. Other formats retain **50,000 rows / 500,000 cells** as applicable. The text field limit is **32,767 characters**. For text-only verification, XML/package ceilings are higher (128 MiB per worksheet XML; 160 MiB expanded package), not for XLS/ODS/XLSX generally. Import success is **not** complete visual/functional fidelity. See [formats and limitations](docs/FORMATS_AND_LIMITS.md).
 
-Supported formats:
+## Current import, recovery and UI behavior
 
-- `.xlsx`
-- `.xls`
-- `.ods`
-- `.csv`
-- `.tsv`
+**Text import (0.9.36–0.9.41):** CSV/TSV supports comma, semicolon, TAB, pipe, precise quote/multiline handling, single-column/headerless input, an optional first-line `sep=` hint, contextual choice with a three-row preview for genuinely ambiguous delimiters and bounded Windows-1252 fallback. Interpretation and upload payload are versioned per operation; **existing remote imports are never silently reinterpreted**. New CSV/TSV imports may contain up to **100,000 logical rows and 2,000,000 cells**, subject to the input/payload size and other limits. **For CSV/TSV, mismatched Google-exported cell values block replacement**; complex XLS/ODS fidelity differences remain warnings under the separate 0.9.33 policy.
 
-Some formats may have additional compatibility restrictions. Files containing features that cannot be safely preserved are handled conservatively to avoid silent data loss.
+**Explicit repair (0.9.36):** From **Backups → More actions → Reimport into a new document**, select the interpretation of a previously misread CSV/TSV. The application reads the verified original backup and creates a **separate** Google Sheets document. The old document, its shortcut, and original operation remain untouched. Repair requires the original backup to be available.
 
-## Languages and localization
+**Failure handling (0.9.36–0.9.39):** Error messages remain visible after minimizing/restoring, late progress does not overwrite terminal failure, and diagnostics distinguish the attempt from full history. A permanently invalid source is not retried automatically. Genuine delimiter ambiguity presents a highlighted **Choose separator** action and preview. Uncertain remote upload completion is reconciled against the **existing** operation marker, never blindly recreated; a missing shortcut can be safely repaired from journal state without another upload.
 
-ZagoSheetsWin includes **51 languages** across the Windows application and installer. You can choose a language during installation or in the app. Automatic language detection follows your Windows language preferences; a language you choose explicitly takes precedence and is preserved across updates.
+**Backup policy (0.9.43):** **Cleanup is manual.** Neither expired nor quota-eligible completed backups are automatically removed, and the application no longer waits for other imports to free backup capacity. If a snapshot would exceed the quota, it fails promptly, preserves the original file, and directs the user to **Backups** to free eligible space. The **Clean expired** action uses the configured retention period; selection/deletion of completed backups is an explicit user action. Pending/unverified backups remain protected. Retention/quota values autosave; there is **no automatic cleanup toggle**. Multiple distinct source files can still import concurrently (no global import queue or file-count cap).
 
-The languages follow the project's **T51 order**, organized primarily by estimated numbers of speakers rather than alphabetically. Names are displayed in their native scripts, with English names alongside them where appropriate. Localization also supports right-to-left scripts.
+**Reliability and memory (0.9.43):** Snapshot uploads use a single exact-size buffer rather than two full in-memory copies. Remote acknowledgments record numeric HTTP status only; uncertain creation is rechecked via the existing operation marker **without creating another document/session**. Existing Google account folders are validated without redundant GETs. Low-memory exceptions avoid costly diagnostics and offer **Close**. The home window remains fixed-size, keeps minimize enabled and cannot be maximized/resized. Its current 0.9.48 client dimensions are **540 × 190 px**, rather than the historical 500 × 192 px of 0.9.43.
 
-**The language selector at the top of this README changes the documentation language, not the application's settings.** The application and installer have their own language selection controls.
+**Consistent icon (0.9.37):** The app, installer, native windows, file associations and `.url` shortcuts share the supplied spreadsheet icon. Existing Zagotools logos and upstream MIT credits remain unchanged.
 
-The application and installer include the validated 51-language catalog. Translated README pages are preserved from earlier development; this page and the release notes describe the current distribution status.
+## Improvements in alpha 0.9.44–0.9.48
 
-## Designed for Windows
+**Pending operations (0.9.44):** Incomplete backups remain visible as **pending**. On a **later independent opening**, when an earlier operation has been safely resumed/reconciled and its Google document is confirmed absent, a fresh import may start while retaining the previous backup, remote association and history. This is not triggered for a simultaneous opening, ambiguous/failed remote checks, or a retry within the same user opening. A pending item is not proof that its original bytes may be discarded.
 
-ZagoSheetsWin is built specifically for Windows and integrates with the operating system through:
+**Redesigned Windows interface (0.9.45–0.9.47):** Consistent visual headers, control alignment, settings, advanced options, first-use wizard, About/Licenses and backup cards. The recovery sidebar includes independent initially collapsed **Settings**, **Space used** and **Tip** sections. Selection checkboxes mirror actual selected rows; storage metrics reflect real data, never alter the quota policy. The 0.9.47 text refinements use **85 strings across the existing 51 languages** from an approved CSV; no language was added or removed. The first-use wizard remains three steps.
 
-- **Open with**
-- file type registration
-- double-click handling
-- optional Explorer integration
-- a native Windows installer
+**Final UI adjustments (0.9.48):** Installer language selector dimensions and branded side panel, backup sidebar width and meter bounds, smaller *body* text (headings unchanged), vertically aligned buttons and local-language error wrapping. **Select all / Clear selection** use 32-item native UI batches with a temporary spinner and no change to what may be deleted. A redundant header selection control was removed while row checkboxes remain. Latest visual polish aligns the home folder icon, arrow wrapping in **More actions**, bold prefixes in recovery summaries and shortcut tips. The current RTL hotfix keeps physical insets on Home/Settings in mirrored layouts; it does not change file processing.
 
-The application does not silently override your Windows default applications. File associations remain under the user's control.
+**Scope and validation:** [0.9.47 implementation notes](docs/implementation/refinement-20261024.md) and [0.9.48 visual acceptance notes](docs/implementation/final-ui-20261024.md) document reference designs and offline native checks. [Protected distribution 40120263404](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40120263404) succeeded for an earlier 0.9.48 UI commit, and [Local core 40121298442](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40121298442) succeeded for its documentation follow-up; **the RTL hotfix at 08dbced has a separate CI run and should not inherit either result**. Native preview and CI coverage do not establish end-to-end Google acceptance.
 
-## Safe by design
+## Installation and first use
 
-ZagoSheetsWin treats the local file replacement as a recoverable operation.
+1. Download `ZagoSheetsWin-Setup-win-x64.exe` from the [official 1.0.0 Release](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0), with `SHA256SUMS.txt` and `build-info.json`. Verify the published SHA-256 and build metadata. The official protected build is [run 40164076287, attempt 2](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287). The installer is **not Authenticode-signed**; an unknown-publisher or reputation warning may occur. A checksum identifies the bytes against the published reference, not the publisher or absence of malware. Do not disable Windows security features; investigate explicit malware detections separately.
+2. Run `ZagoSheetsWin-Setup-win-x64.exe` on Windows x64. Installation is per-user; it does not require manually editing Windows defaults.
+3. Complete the three-page first-use assistant, including Google authorization through your browser. You do not need to create a Google Cloud project for ordinary distribution builds with the bundled desktop OAuth configuration.
+4. Use **Windows Settings → Apps → Default apps** to select ZagoSheetsWin for the supported extensions you want to open by double-click. The app registers as an option but does not silently change your defaults.
+5. Start with a disposable test spreadsheet and verify the resulting Sheets file, local shortcut, backup and restoration.
 
-Before removing an original file from its folder, the application verifies that:
+The application has a native four-page tutorial separate from the three-page first-use assistant. The **Help** button on the home screen opens a language-specific URL on Zagotools; **availability of that web page has not been verified**. For dependable instructions, use the versioned GitHub guides. The default appearance is **light theme**; dark theme can be selected.
 
-1. a recoverable backup exists;
-2. the Google Sheets document was successfully created;
-3. the local association was persisted;
-4. the Internet shortcut was successfully written and validated.
+For current procedures use the [user guide](docs/USER_GUIDE.md) and [troubleshooting](docs/TROUBLESHOOTING.md). **Do not follow `SETUP.md` for installation of this application:** that file documents the legacy upstream PowerShell tool.
 
-If the process fails, the original file is preserved.
+## Backups and recovery
 
-The application is intentionally designed around a simple rule:
+A snapshot of the original bytes is kept before replacement, including after conversions with uncertain fidelity. The default policy is **30 days of retention** with a **200 MB storage quota**, configurable up to **1,000 MB (1 GB)**. **No automatic cleanup is performed in 0.9.43**: the user must explicitly select backups to delete or run **Clean expired**. The age threshold determines eligibility for that manual action, not scheduled deletion. No background service or quota-rotation toggle exists. Backup retention and quota settings **save automatically**. A full quota **blocks a new snapshot without deleting completed backups or changing the original** and offers manual cleanup guidance. The list has **File, Date, Size, Status** sortable columns and a narrow selection-checkbox column. **Each row's checkbox mirrors native selection** (including Ctrl/Shift); bulk actions use the actually selected rows. **Select all** and **Clear selection** operate in short UI-thread batches, showing a transient spinner, and do not change backup eligibility. Deleting selected backups requires confirmation, with stronger safeguards for pending operations. After a successful replacement, the app shows a local confirmation with a **Backups** button and a persistent **Don't show again** option (only one confirmation is shown at a time).
 
-> Never destroy user data silently.
+From **Backups/Recovery**, users can restore to a new local destination, continue an existing operation as a copy, conclude an eligible replacement, and export privacy-filtered diagnostics. Do not delete `%LOCALAPPDATA%\SheetsWindows` as a troubleshooting step: it contains recovery state. The uninstaller intentionally preserves local state and Google documents.
 
-## Backups
+## Google, security and privacy
 
-Original files can be stored in a private local backup area before being replaced by shortcuts.
+The app uses a desktop OAuth flow with PKCE and the Google Drive scope `https://www.googleapis.com/auth/drive.file`. User tokens are protected locally with Windows DPAPI. Spreadsheet contents go directly to Google APIs rather than through a Zagotools server. Diagnostic files do not include cell contents, OAuth tokens or Google account identifiers. The suggested diagnostic **filename** may include a sanitized local base name: review filenames before sharing.
 
-Backup management includes configurable storage limits, retention policies and cleanup controls.
+The source is available under the **MIT license**, preserving copyright and attribution for Swati K / [Open in Google](https://github.com/SwatiK425/open-in-google). Third-party libraries may have separate license terms; review [LICENSE](LICENSE), [ATTRIBUTION.md](ATTRIBUTION.md), [NOTICE.md](NOTICE.md) and [third-party notices](third-party/NOTICE.md).
 
-Backups protect the original imported file. They are **not** a bidirectional synchronization system: changes made later in Google Sheets are not written back to the original spreadsheet file.
+Privacy and terms: [Privacy](https://zagotools.top/legal.html#privacidade), [Terms](https://zagotools.top/legal.html#termos), [Licenses](https://zagotools.top/legal.html#licencas). A web help URL is integrated into the app but its public availability is **not verified here**; for now use the versioned [documentation index](docs/README.md).
 
-## Privacy and Google access
+## Current interface preferences
 
-ZagoSheetsWin communicates directly from your computer to Google's APIs.
+Advanced Options contains Google client setup, folder/synchronization and replacement consent, plus the specific XLS replacement preference. **The global Formats and Text settings section was removed in 0.9.32**; all five formats remain supported. Existing text preferences remain available to legacy operations, while **the new 0.9.36 per-import text chooser** is shown when input ambiguity requires a decision or during an explicit repair. It does **not** restore the removed global settings section.
 
-- No Zagotools server receives your spreadsheet contents.
-- OAuth tokens are stored locally and protected using Windows security mechanisms.
-- The application uses the Google Drive `drive.file` scope, limiting access to files created or opened through the application.
-- No analytics are required for the spreadsheet import workflow.
+## Languages and accessibility
 
-Privacy Policy and Terms of Use:
+The Windows application and installer provide **51 language selections**, following the canonical T51 ordering in `i18n/locales.json`. Selected languages are preserved; automatic selection follows Windows preferences. The UI supports right-to-left layouts for relevant languages, Windows font fallback, native UI controls and light/dark themes. Localization packaging and automated checks do not certify every translation's editorial quality.
 
-https://zagotools.top/legal.html
+## Project documentation and development
 
-## Project status
-
-Version **1.0.0 is being prepared for public release**, based on the manually accepted 0.9.48 application. No new import, authentication or recovery behavior is introduced in this release preparation.
-
-Official installers will be published in [GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases). Until the 1.0.0 release and its assets are published, this repository does not provide a final 1.0 download.
-
-### Installation and authenticity
-
-- Windows 11, x64; per-user installation, without administrator privileges.
-- Download `ZagoSheetsWin-Setup-win-x64.exe` from the official Release, together with `SHA256SUMS.txt` and `build-info.json`.
-- The EXE is **not Authenticode-signed** (`NotSigned`). Windows may display an unknown-publisher or reputation warning. A hash identifies the downloaded bytes against the published reference; it does not certify the publisher or absence of malware.
-- Check the version, source commit and SHA-256 before installation. Do not disable Windows security features. An explicit malware detection needs investigation separately from an unknown-publisher warning.
-- Updates use the new official installer. Installation and uninstallation preserve local settings, backups and user-created shortcuts; uninstalling does not delete Google documents.
-
-The protected build remains in the **Protected alpha distribution** workflow on `feature/zagosheetswin`, using the existing `zagosheets-distribution` Environment approval. Ordinary CI builds use simulated Google responses and are not the official OAuth-configured distribution.
-
-See [1.0 release preparation and checks](docs/RELEASE_1_0.md), [change history](CHANGELOG.md), [security review](docs/SECURITY_REVIEW_0930.md) and [project plan](docs/ALPHA_NEXT.md).
+- [Documentation index: current vs. historical](docs/README.md)
+- [User guide](docs/USER_GUIDE.md)
+- [Current architecture](docs/ARCHITECTURE_CURRENT.md)
+- [Official 1.0 release and acceptance record](docs/RELEASE_1_0.md)
+- [Historical 0.9.48 baseline and CI evidence — editorial update pending](docs/RELEASE_STATUS.md)
+- [Alpha 0.9.36 import review and verified test scope](docs/IMPORT_REVIEW_0936.md)
+- [0.9.44–0.9.48 implementation and UI acceptance record](docs/implementation/final-ui-20261024.md), [0.9.47 translation mapping](docs/implementation/refinement-20261024.md), [0.9.43 backend regression](docs/REGRESSION_0943.md), and [stable-release readiness](docs/PRE_RELEASE_CHECKLIST.md)
+- [Formats and limits](docs/FORMATS_AND_LIMITS.md)
+- [Troubleshooting](docs/TROUBLESHOOTING.md)
+- [Stable-release readiness checklist](docs/PRE_RELEASE_CHECKLIST.md)
+- [Changelog (stable release and historical development milestones)](CHANGELOG.md)
+- [Contributing](CONTRIBUTING.md)
+- [Historical development records](docs/HISTORY.md)
 
 ## Relationship with Open in Google
 
-ZagoSheetsWin is based on and derived from
-[Open in Google](https://github.com/SwatiK425/open-in-google) by
-[SwatiK425](https://github.com/SwatiK425).
-
-Open in Google provided the original foundation and inspiration for the project.
-
-ZagoSheetsWin has since evolved into an independent Windows application with its own architecture, installer, user interface, backup and recovery system, file association workflow, format handling and local-to-Google-Sheets experience.
-
-The upstream project remains an independent project. Generic improvements may be contributed upstream when appropriate, while ZagoSheetsWin continues to evolve independently.
-
-## Open source
-
-ZagoSheetsWin is free and open-source software.
-
-The project preserves the attribution and licensing requirements of the original Open in Google code while clearly identifying the subsequent ZagoSheetsWin / Zagotools development.
-
-See:
-
-- [LICENSE](LICENSE)
-- [ATTRIBUTION.md](ATTRIBUTION.md)
-- [NOTICE.md](NOTICE.md)
-- [third-party/NOTICE.md](third-party/NOTICE.md)
-
-## License
-
-MIT License.
-
-See [LICENSE](LICENSE) for details.
+Based on / derived from **[Open in Google](https://github.com/SwatiK425/open-in-google)** by **Swati K (SwatiK425)**. The audited upstream reference is `124419b9ffce1f42c696ab9068fa9db6a4a9c199`. ZagoSheetsWin is an independent evolution built with a native C#/.NET Windows app, recovery journal, installer and integration with Google Sheets. The upstream project is independent and is not presented as endorsing this fork.
 
 ---
 
-**ZagoSheetsWin — a Zagotools project**
-
-Small software for real problems.
-
-## Technical documentation
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Development and fork](docs/DEVELOPMENT.md)
-- [Original upstream README](docs/upstream/README.original.md)
-- [Recovery and update implementation](docs/STAGE_8.md)
-
-The runtime is the native C# application; inherited PowerShell scripts are historical references. Tokens use Windows DPAPI. Imports request only `https://www.googleapis.com/auth/drive.file` and send spreadsheet contents directly to Google. Backups preserve the imported original, not subsequent online edits. Conversion can change formulas or unsupported features; recover the original through Backups when needed.
+**ZagoSheetsWin — Zagotools.** Small software for real problems.
