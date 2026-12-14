@@ -11,18 +11,40 @@ Data: 2026-10-25. Distribuição decidida pelo mantenedor: EXE tradicional, por 
 
 ## Verificações de saída
 
-- [ ] Catálogo, CSV autorizado, contratos e auditoria de versões/segredos aprovados no commit final.
-- [ ] Local core: Linux e Windows aprovados, incluindo interface nativa e idiomas.
-- [ ] Build protegido no commit final, com configuração OAuth oficial existente e auditoria transitiva de dependências.
-- [ ] Instalação, atualização e desinstalação aprovadas pelo workflow; preservação de configurações, backups, journal e atalhos.
-- [ ] Instalador final: versão 1.0.0, Authenticode NotSigned, SHA-256 e build-info.json correspondentes aos mesmos bytes/commit/run.
+- [x] Catálogo, CSV autorizado, contratos e auditoria de versões/segredos aprovados no commit final.
+- [x] Local core: Linux e Windows aprovados, incluindo interface nativa e idiomas.
+- [x] Build protegido no commit final, com configuração OAuth oficial existente e auditoria transitiva de dependências.
+- [x] Instalação, atualização e desinstalação aprovadas pelo workflow; preservação de configurações, backups, journal e atalhos.
+- [x] Instalador final: versão 1.0.0, Authenticode NotSigned, SHA-256 e build-info.json correspondentes aos mesmos bytes/commit/run.
 - [ ] Conferir o eventual alerta explícito de malware reportado anteriormente: não atribuí-lo automaticamente à ausência de assinatura. Não recomendar desativar segurança.
-- [ ] Registrar limitações: CI usa Google simulado; aceite funcional Google/Windows real é do mantenedor. O fixture de upgrade do CI usa versão antiga sintética do instalador e não substitui evidência manual de upgrade da instalação anterior real.
-- [ ] Consolidar main com os commits aprovados, sem reescrever histórico; definir tag v1.0.0 no commit verificado.
+- [x] Registrar limitações: CI usa Google simulado; aceite funcional Google/Windows real é do mantenedor. O fixture de upgrade do CI usa versão antiga sintética do instalador e não substitui evidência manual de upgrade da instalação anterior real.
+- [x] Consolidar main com o commit aprovado, sem reescrever histórico.
+- [ ] Criar tag v1.0.0 exatamente em 4a69b10bdad5aeff52dbd316fa45377c77eeb4c4, não no commit documental posterior.
 - [ ] Preparar Release com EXE, SHA256SUMS.txt e build-info.json. Não recompilar após calcular os hashes.
 - [ ] Aprovação final do mantenedor para tornar a Release pública, depois da conferência dos artefatos.
 
-## Notas da Release — minuta
+## Aceite e evidências finais
+
+O mantenedor confirmou nesta conversa que a etapa 3 (validar o instalador final) funcionou perfeitamente e autorizou fechar a preparação da publicação. A suspeita de lentidão não se confirmou segundo seu relato. Esse aceite não equivale a uma análise antimalware.
+
+- Commit do produto e destino da tag: `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`.
+- Build protegido: https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287 — tentativa 2 aprovada; a primeira falhou na verificação assíncrona da prévia CSV, e a repetição passou sem alterações. A causa inicial não foi determinada.
+- Local core: https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301 — Windows e Linux aprovados.
+- Instalador validado: https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287/artifacts/12603339053.
+- Tamanho do EXE extraído: 44.258.633 bytes.
+- SHA-256: `115ea5d85453850cd840ca648964879e225bcc1bf707737a179a5eda2691533d`.
+- Manifesto: versão 1.0.0, run 40164076287, commit acima, Authenticode NotSigned; hash recalculado igual ao manifesto e ao SHA256SUMS.txt.
+- 407 testes aprovados, 1 não executado; instalador em 51 idiomas; lifecycle por usuário, atualização, desinstalação e reinstalação aprovados em perfil descartável. Auditoria transitiva reportou zero vulnerabilidades conhecidas.
+- Licenças/atribuições e bibliotecas de runtime conferidas no payload publicado.
+- A main recebeu o commit validado por fast-forward. Esta atualização documental posterior não muda o pacote validado nem deve provocar recompilação para a Release.
+
+## Preparação da Release
+
+Título: **ZagoSheetsWin 1.0.0**. Tag: **v1.0.0** no commit do produto acima. Manter como **rascunho** nesta etapa; publicação pública depende da etapa 5.
+
+Anexar os três arquivos extraídos do artifact 12603339053: `ZagoSheetsWin-Setup-win-x64.exe`, `SHA256SUMS.txt` e `build-info.json`. Não usar o artifact ZagoSheetsWin-win-x64 de CI comum, não recompilar e não substituir os bytes homologados. Antes de publicar, reconferir hash dos anexos. O alerta histórico explícito de malware continua sem diagnóstico conclusivo e deve ser distinguido de publicador desconhecido.
+
+## Notas da Release — prontas para o rascunho
 
 Primeira versão pública estável do ZagoSheetsWin para Windows 11 x64. Abre XLSX, XLS, ODS, CSV e TSV no Google Sheets, com configuração inicial e interface em 51 idiomas.
 
