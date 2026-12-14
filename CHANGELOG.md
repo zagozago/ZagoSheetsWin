@@ -1,6 +1,6 @@
 # Changelog — ZagoSheetsWin
 
-As alterações significativas são registradas aqui em ordem cronológica inversa, seguindo as categorias **Added**, **Changed**, **Fixed**, **Security** e **Known limitations** do [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). As versões anteriores a 1.0.0 são **marcos do desenvolvimento alfa**, não GitHub Releases. Este histórico foi revisado em **24/10/2026** usando commits, código, documentos de fase e metadados do repositório.
+As alterações significativas são registradas aqui em ordem cronológica inversa, seguindo as categorias **Added**, **Changed**, **Fixed**, **Security** e **Known limitations** do [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). As versões anteriores a 1.0.0 são **marcos do desenvolvimento alfa**, não GitHub Releases. Este histórico foi consolidado em **24/10/2026** e atualizado após a publicação da 1.0.0 em **13/12/2026 (14/12 UTC)** usando commits, código, documentos de fase e metadados do repositório.
 
 **A 1.0.0 foi publicada em 13/12/2026 (14/12 UTC), com tag v1.0.0.** GitHub Actions produz candidatos e artefatos temporários, mas uma execução bem-sucedida não constitui lançamento público nem aceite com Google real. Não confundir versão declarada no código com Release publicada.
 
@@ -12,6 +12,11 @@ As alterações significativas são registradas aqui em ordem cronológica inver
 - Atualiza versão do aplicativo, instalador, catálogo e avisos legais para 1.0.0.
 - Distribuição escolhida: EXE por usuário no GitHub Releases, sem assinatura Authenticode, com SHA-256 e manifesto do build protegido. [Release publicada](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0) no commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`; [Local core](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301) e [distribuição protegida, tentativa 2](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287) aprovados. Registro de aceite: [RELEASE_1_0.md](docs/RELEASE_1_0.md).
 
+
+- O pacote publicado tem 44.258.633 bytes e SHA-256 `115ea5d85453850cd840ca648964879e225bcc1bf707737a179a5eda2691533d`, conferido contra o registro de aceite pelos metadados do GitHub. Build protegido aprovado na tentativa 2, após falha de verificação da prévia CSV na primeira; a causa inicial não foi determinada.
+- O aplicativo não é assinado por Authenticode; o alerta histórico de malware segue sem diagnóstico conclusivo. Os 51 READMEs são preservados e ainda exigem revisão editorial T51.
+
+> As seções abaixo são registros históricos dos candidatos alfa e de seus estados de validação na época. O estado atual da versão publicada está em [RELEASE_STATUS.md](docs/RELEASE_STATUS.md).
 
 ## [0.9.48] — candidato alfa, 24/10/2026
 

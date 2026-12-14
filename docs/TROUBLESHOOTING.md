@@ -1,6 +1,6 @@
 # Solução de problemas e recuperação
 
-**Escopo:** ZagoSheetsWin alpha **0.9.48** ([evidências](RELEASE_STATUS.md)) em Windows. Antes de repetir operações, confirme a presença do arquivo original, atalho e backup. **Não exclua `%LOCALAPPDATA%\SheetsWindows` para tentar resolver problemas.** Isso pode eliminar associações ou material necessário à recuperação.
+**Escopo:** ZagoSheetsWin **1.0.0** (Windows 11 x64) ([evidências](RELEASE_STATUS.md)) em Windows. Antes de repetir operações, confirme a presença do arquivo original, atalho e backup. **Não exclua `%LOCALAPPDATA%\SheetsWindows` para tentar resolver problemas.** Isso pode eliminar associações ou material necessário à recuperação.
 
 ## 1. A planilha não abre por duplo clique
 
@@ -32,7 +32,7 @@ Se o aviso vier do Google Auth Platform (modo Testing, revisão de marca, conta 
 
 1. Confira o arquivo e sua codificação: UTF-8 estrito, UTF-16 com BOM ou fallback limitado para Windows-1252 quando não houver BOM (CSV/TSV v2). Se necessário, escolha a codificação na **janela da tentativa**, não em um controle global antigo.
 2. A nova detecção analisa separadores **vírgula, ponto e vírgula, tabulação e pipe (`|`)**. Se surgir mensagem de ambiguidade, selecione o separador na janela de interpretação; confira campos entre aspas e linhas internas. Não edite arquivos internos.
-3. Confira limites: **20 MiB**, **100.000 registros lógicos e 2.000.000 células para CSV/TSV v4**, até 1.000 colunas e 32.767 caracteres/célula. Células vazias contam. Outros formatos/versões antigas mantêm tetos anteriores.
+3. Confira limites: **20 MiB**, **100.000 registros lógicos e 2.000.000 células para CSV/TSV v4**, até 1.000 colunas e 32.767 caracteres/célula. Células vazias contam. Outros formatos e interpretações v1/v2 mantêm tetos menores; v3/v4 compartilham os tetos atuais. Consulte [limites](FORMATS_AND_LIMITS.md).
 4. O programa mantém CSV/TSV como **texto literal**, inclusive zeros à esquerda e fórmulas escritas como texto. Isso é comportamento intencional.
 5. Se a interpretação já foi fixada para a operação anterior, **não exclua `formats.json` nem o banco**. Use **Backups → Mais ações → Reimportar em novo documento** para reparar uma importação antiga a partir do backup original, sem sobrescrever o Google Sheets existente.
 
@@ -116,7 +116,7 @@ O JSONL exportado contém eventos tipados e etapas de processamento limitadas. N
 
 ## 10. Atualização, downgrade ou reinstalação
 
-1. Obtenha um instalador de commit aprovado e confira seu checksum.
+1. Baixe o instalador EXE e o checksum da [Release oficial 1.0.0](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0) (ou de uma Release posterior aprovada). Confira SHA-256 e manifesto antes de executar.
 2. Feche o aplicativo e execute o instalador.
 3. Não instale versão mais antiga sobre estado migrado. O instalador pode bloquear downgrade.
 4. Não execute os scripts de ciclo de vida do CI em seu perfil pessoal.
@@ -133,7 +133,7 @@ Abra um [issue no GitHub](https://github.com/zagozago/ZagoSheetsWin/issues) com 
 
 **403 Google:** só `rateLimitExceeded` e `userRateLimitExceeded` permitem retry controlado de leituras; erro de permissão não é rate-limit. `Retry-After` longo não pode ser antecipado. Criação incerta exige reconciliação pelo marcador anterior, sem novo upload cego.
 
-**Estado do build atual:** os erros de CI da 0.9.42 são históricos. No commit `9fbec2a` da **0.9.43**, [Local core](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) e [distribuição protegida](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) passaram. Ainda é necessário testar o pacote no Windows do usuário e em Google real.
+**Estado do build publicado:** a 1.0.0 passou no [Local core](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301) e na [distribuição protegida, tentativa 2](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287). As falhas de CI dos candidatos antigos são históricas. A aprovação não garante sucesso de todos os arquivos ou contas Google; consulte [estado da versão](RELEASE_STATUS.md).
 
 
 ## Falha por memória insuficiente ou erro de cota na 0.9.43
@@ -144,7 +144,7 @@ Abra um [issue no GitHub](https://github.com/zagozago/ZagoSheetsWin/issues) com 
 
 **Upload com resposta incompleta:** podem ocorrer até duas reconsultas ao marcador remoto existente. Não renomeie nem apague o arquivo para criar uma importação diferente; preserve o estado e retome a mesma operação quando for apropriado.
 
-**Margem da Home e botões RTL:** a dimensão atual da janela é **540×190 px** de área cliente, mantendo borda fixa e minimizar. O hotfix `08dbced` protege os **recuos laterais** de ações nos idiomas RTL em Home e Configurações. Se botões ficarem cortados em DPI/idioma específico, informe idioma, DPI, tema e captura; não altere manualmente configurações internas.
+**Margem da Home e botões RTL:** a dimensão inicial da área cliente é **540×190 px**, antes do ajuste de DPI e altura por idioma, mantendo borda fixa e minimizar. O hotfix `08dbced` protege os **recuos laterais** de ações nos idiomas RTL em Home e Configurações. Se botões ficarem cortados em DPI/idioma específico, informe idioma, DPI, tema e captura; não altere manualmente configurações internas.
 
 ## Seleção de backups e mensagens multilíngues (0.9.47–0.9.48)
 
@@ -153,3 +153,7 @@ Abra um [issue no GitHub](https://github.com/zagozago/ZagoSheetsWin/issues) com 
 - **Botões com texto longo/RTL?** Testes automáticos abrangem 51 idiomas e escalas 100/125/150/200%; o último hotfix protege os dois recuos físicos da Home/Configurações para línguas RTL. Se ocorrer sobreposição, registre uma captura com idioma e escala exatos.
 - **Texto de erro cortado?** A 0.9.48 recalcula quebra/altura do texto do corpo; a mensagem e as ações permanecem inalteradas. Informe mensagem e DPI, mas não exclua o journal e os backups como tentativa de conserto.
 - **Pendência antiga que não encontra a planilha?** Em uma **nova abertura independente**, o programa pode iniciar importação nova somente se a operação anterior foi reconciliada e o remoto confirmado ausente. Falha de rede ou confirmação incerta **não** permitem duplicar. Preserve os arquivos e verifique [estado da versão](RELEASE_STATUS.md) se tiver dúvida.
+
+## Alertas de segurança na instalação da 1.0.0
+
+O EXE oficial é `NotSigned` (sem Authenticode). Confira a procedência e o SHA-256 publicado; uma advertência de publicador desconhecido/reputação não é o mesmo que uma detecção explícita de malware. Se houver detecção, não execute o arquivo até investigar; não desative antivírus, SmartScreen ou outros controles. Registre a mensagem, nome do mecanismo, versão e hash, sem enviar arquivos privados. A ausência de assinatura não explica automaticamente toda detecção. Ver [estado e integridade](RELEASE_STATUS.md) e [registro de aceite](RELEASE_1_0.md).

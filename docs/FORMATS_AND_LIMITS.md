@@ -1,6 +1,6 @@
 # Formatos, ambientes e limites — estado atual
 
-**Referência:** código de `SpreadsheetFormats`, `GoogleImport`, `ConversionVerifier`, `ReplacementCoordinator`, `WindowsLauncher` e políticas Windows no candidato alfa **0.9.48** ([estado e commit](RELEASE_STATUS.md)). Esta é a matriz vigente, não os limites históricos do piloto 0.7 ou a política de fidelidade da 0.9.30.
+**Referência:** código de `SpreadsheetFormats`, `GoogleImport`, `ConversionVerifier`, `ReplacementCoordinator`, `WindowsLauncher` e políticas Windows na versão publicada **1.0.0** ([estado e commit](RELEASE_STATUS.md)). Esta é a matriz vigente, não os limites históricos do piloto 0.7 ou a política de fidelidade da 0.9.30.
 
 ## Entrada e destino
 
@@ -8,7 +8,7 @@
 |---|---|---|
 | `.xlsx` | Validar pacote OOXML e enviar XLSX | Fonte local elegível; backup íntegro, associação e atalho verificados, sem VBA; não há certificação de todos os recursos visuais |
 | `.csv` | Parser v4 sem cabeçalho obrigatório, coluna única, `sep=` exato, aspas/CRLF, quatro separadores e prévia | Até **100.000 registros e 2.000.000 células**; **diferença de valores impede substituição** |
-| `.tsv` | Parser v4 com campos entre aspas e multilinha, coluna única válida | Até **100.000 registros e 2.000.000 células**, com verificação de valores para substituição; versões antigas mantêm limites originais |
+| `.tsv` | Parser v4 com campos entre aspas e multilinha, coluna única válida | Até **100.000 registros e 2.000.000 células**, com verificação de valores para substituição; v1/v2 mantêm limites próprios; v3/v4 compartilham os tetos atuais |
 | `.ods` | Validar assinatura/ZIP/mimetype e calcular coordenadas de células sem expandir caudas vazias repetidas; enviar **bytes ODS originais** | Fórmulas, datas, mesclagens e recursos complexos podem não ser preservados; isso não impede por si só substituição após importação confirmada. Estrutura inválida/scripts recusados; teste Google real pendente |
 | `.xls` | Binário: ExcelDataReader + NPOI para gerar XLSX. Alguns relatórios HTML nomeados `.xls` têm leitor HTML específico | Fórmulas/valores complexos podem mudar **e a origem ainda pode ser substituída** se a opção de XLS permitir. Macros não são executadas nem preservadas |
 
@@ -16,7 +16,7 @@
 
 ## Mudança crítica da política de substituição (0.9.33–0.9.35)
 
-A presença de fórmulas, recursos complexos ou uma **diferença de valores identificada na verificação** já não impõe importação como cópia. A classe `ConversionVerifier` marca a limitação e permite a conclusão quando o documento Google está confirmado, o vínculo remoto é válido, o backup original está íntegro e as demais regras de retirada foram atendidas.
+Para formatos **não textuais**, a presença de fórmulas, recursos complexos ou uma **diferença de valores identificada na verificação** não impõe importação como cópia. Para **CSV/TSV**, divergência de valores bloqueia a substituição, conforme `ConversionVerifier`. A classe `ConversionVerifier` marca a limitação e permite a conclusão quando o documento Google está confirmado, o vínculo remoto é válido, o backup original está íntegro e as demais regras de retirada foram atendidas.
 
 **Isso não garante fidelidade.** O conteúdo no Google Sheets pode ser diferente. Após uma substituição, o arquivo da pasta original vira um **atalho `.url`**; os bytes anteriores continuam no backup e podem ser restaurados separadamente. Se conservar o arquivo no lugar for essencial, selecione **Importar como cópia** antes da operação.
 
@@ -27,11 +27,11 @@ São bloqueios reais, não simples avisos: pacote inválido, script/estrutura re
 | Recurso | Limite |
 |---|---:|
 | Bytes de entrada e payload normalizado | 20 MiB (`20 × 1024 × 1024` bytes) |
-| Células processadas (outros formatos / interpretação antiga) | 500.000 |
-| Linhas (outros formatos / interpretação antiga) | 50.000 |
+| Células processadas (outros formatos / interpretação CSV/TSV v1) | 500.000 |
+| Linhas (outros formatos / interpretação CSV/TSV v1) | 50.000 |
 | Células CSV/TSV com interpretação v2 | 600.000 |
 | Registros CSV/TSV com interpretação v2 | 60.000 |
-| Células CSV/TSV com interpretação v3 | 1.000.000 |
+| Células CSV/TSV com interpretação v3 | 2.000.000 (limite atual; originalmente 1.000.000) |
 | Registros lógicos CSV/TSV com interpretação v3/v4 | 100.000 |
 | Células CSV/TSV com interpretação v4 | **2.000.000** |
 | Colunas | 1.000 |
@@ -92,9 +92,9 @@ Quando o formato tem valores esperados, o aplicativo pode exportar o Sheets como
 **Interface atual:** os cinco formatos estão habilitados sem toggle. A seção **global** de formato/codificação/delimitador foi removida das Opções avançadas em 0.9.32; escolhas `formats.json` pré-existentes permanecem aplicáveis. Desde a 0.9.36 há um **seletor contextual de interpretação por importação** para casos ambíguos ou reparo, sem modificar operações remotas anteriores.
 
 
-## Especificações de CSV/TSV v4 (vigentes na 0.9.43)
+## Especificações de CSV/TSV v3/v4 vigentes na 1.0.0
 
-O teto de **2.000.000 células** (incluindo vazias) aplica-se a CSV/TSV **v4**, até **100.000 registros**, **1.000 colunas**, 32.767 caracteres por célula e 20 MiB de origem/payload. XLS/ODS/XLSX não herdam esse aumento. Conferência textual: XML de aba de até **128 MiB** e pacote expandido de até **160 MiB**; não textuais: 64 MiB/96 MiB. Operações v1/v2/v3 mantêm formato de upload e semântica de interpretação previamente vinculados.
+O teto de **2.000.000 células** (incluindo vazias) aplica-se a CSV/TSV **v3/v4** no código publicado, até **100.000 registros**, **1.000 colunas**, 32.767 caracteres por célula e 20 MiB de origem/payload. XLS/ODS/XLSX não herdam esse aumento. Conferência textual: XML de aba de até **128 MiB** e pacote expandido de até **160 MiB**; não textuais: 64 MiB/96 MiB. Operações v1/v2/v3 mantêm formato de upload e semântica de interpretação previamente vinculados.
 
 Para CSV/TSV, **a comparação de valores deve passar para substituir o original**; diferentemente de XLS/ODS com recursos complexos, divergência textual é falha e não somente aviso. A exportação/comparação ocorre antes de publicar atalho novo.
 
@@ -108,7 +108,7 @@ O tamanho máximo de entrada (20 MiB), o limite atual CSV/TSV v4 (2 milhões de 
 O usuário deve gerenciar o espaço em **Backups**, selecionando backups concluídos ou executando **Limpar expirados** quando aplicável. Backups pendentes ou não verificados não são apagados por esse fluxo. O controle `AutomaticCleanup` permanece apenas para ler configurações antigas; o código atual normaliza para **false**.
 
 A implementação usa um buffer exato para upload de bytes do snapshot, evitando uma cópia integral redundante, e tenta reduzir alocações adicionais ao lidar com `OutOfMemoryException`. **Não é uma garantia de baixa utilização de RAM** para conversões com dois milhões de células ou lotes paralelos. O aceite de desempenho/compatibilidade com Google real permanece necessário.
-## Compatibilidade com a 0.9.44–0.9.48
+## Compatibilidade da 1.0.0 com a base 0.9.44–0.9.48
 
 **Não há elevação de limites de arquivo/células pela série de refinamentos visuais.** O fluxo CSV/TSV v4 permanece em até 2.000.000 células e 100.000 registros lógicos, sujeito ao limite de entrada/payload de 20 MiB e à política de conferência de valores para substituição. A limpeza de backups permanece **exclusivamente manual**, como na 0.9.43.
 

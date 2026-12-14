@@ -1,24 +1,26 @@
-# Critérios de preparação da versão estável 1.0.0
+# Validação da 1.0.0 publicada e checklist para próximas versões
 
-**Estado:** checklist aberto, não autorização de lançamento. Revisado em 24/10/2026 com referência ao código **0.9.48** ([estado e CI](RELEASE_STATUS.md)). Itens sem evidência comprovada ficam **pendentes**. Uma execução aprovada do GitHub Actions não equivale a homologação end-to-end no Windows e no Google real.
+**Estado:** a [1.0.0 está publicada](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0). Revisão documental em 13/12/2026 (14/12 UTC). Os registros do [aceite e publicação](RELEASE_1_0.md) e [estado da versão](RELEASE_STATUS.md) prevalecem sobre checklists históricos. Aceite manual registrado e CI aprovado não comprovam todos os cenários com Google real. Itens específicos sem evidência continuam abertos.
 
-| Área | Critério necessário | Estado nesta revisão |
+| Área | Critério | Estado da 1.0.0 |
 |---|---|---|
-| Versões | Aplicativo, catálogos, instalador e avisos com versão coerente | **0.9.48** no projeto/instalador/catálogo 17; distribuição anterior aprovada, CI do hotfix RTL `08dbced` ainda precisa de conclusão |
-| GitHub | Tag `v1.0.0`, Release, notas e ativos correspondentes a commit aprovado | **Pendente — não existem tags/Releases hoje** |
-| OAuth | Revisão Google Cloud: Branding, Audience, Data Access e client desktop | **Pendente — depende do administrador Google** |
-| Conta Google | Autorizar, renovar, revogar, desconectar, reconectar, segunda conta e permissões reais | **Pendente — teste manual necessário** |
-| Importação | Exemplos reais de XLSX, CSV, TSV, XLS, ODS, interpretação TXT/CP1252, pipe/TAB/aspas/multilinhas, 60k/600k e fidelidade parcial | [Escopo B 0.9.36](IMPORT_REVIEW_0936.md): amostras locais e regressões passaram; **Google real e cenários gerais pendentes** |
-| ODS | ODS real simples/complexo/inválido, caudas repetidas, fórmulas/mesclagens, preservação de bytes e riscos de conversão parcial | Parser esparso corrigido em 0.9.36; **ODS real no Google e outros nove ODS não fornecidos permanecem pendentes** |
-| Proteção | Upload/retomada, arquivo modificado, readonly, cópia, snapshot, associação antiga, reparo sem alterar remoto | Regressões 0.9.36 com Google simulado e snapshots; **aceite completo Windows/Google real pendente** |
-| Armazenamento | 30 dias/200 MB, **limpeza somente manual** por seleção ou Limpar expirados, salvamento numérico, quota fail-fast sem apagar originais, lote de 20 | **Regressões e distribuição protegida 0.9.43 aprovadas**; uso real e integridade/restauração em campo ainda pendentes |
-| Multilíngue | Conferir 51 opções, mensagens de importação/reparo/erros, RTL e DPI, revisão editorial completa | CSV aprovado de **85×51 mensagens** validado, testes nativos 51 idiomas/4 DPI e 2 temas; hotfix RTL `08dbced` requer validação própria, e **50 READMEs traduzidos ainda precisam de revisão editorial** |
-| Dependências | Auditoria lockfile/runtime, licenças e elegibilidade de ImageSharp | Gate CI adicionado; **licença e pacote final a conferir** |
-| Segurança | Verificação externa, OAuth e auditoria aplicável; nenhuma exposição de segredos | Revisão estática 0.9.30 e alterações posteriores verificadas no código; **não certificada** |
-| Distribuição | Local core/Protected alpha distribution verdes no mesmo SHA, hashes, Authenticode e Windows SmartScreen | **Local core #39346495162 e Protected alpha distribution #39346495298 verdes em `9fbec2a`**; ainda conferir artefato/hashes, assinatura e aceite real |
-| Atualização | Atualização a partir de versões alfa usadas, preservação de estado e bloqueio de downgrade | Testes de instalador existem; **teste manual completo pendente** |
-| Documentação | README vigente, 50 traduções sincronizadas, manuais, changelog e avisos legais | Consolidação proposta neste PR; **aprovação e traduções pendentes** |
-| Ajuda web | Página real, URL validada por idioma e integração correta | Botão do aplicativo já contém URL; **publicação e disponibilidade não verificadas** |
+| Versões | Projeto, instalador, catálogo e recursos coerentes | **1.0.0**, catálogo revisão 17, 51 idiomas |
+| GitHub | Tag, Release e ativos | **Publicado**, tag no SHA `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`, três ativos |
+| OAuth | Cliente desktop oficial no pacote; configuração administrativa | Build protegido aprovado; verificação independente das configurações Google Cloud não refeita |
+| Google real | Conta, autorização, renovação, permissões, cenários de falha | Aceite manual do mantenedor registrado; matriz específica completa não demonstrada |
+| Importação e recuperação | Cinco formatos, limites v4, CSV/TSV, ODS, pendências, integridade | CI aprovado; testes adicionais em campo permanecem úteis |
+| Backups | Retenção 30 dias, cota 200 MB, limpeza manual, quota imediata, paralelismo | Regras preservadas; CI e aceite geral registrados, não todos os casos extremos |
+| Multilíngue | 51 idiomas, RTL, DPI, tradução | UI/instalador e hotfix RTL aprovados; revisão editorial documental pendente |
+| Dependências/licenças | Auditoria, runtime, atribuições | Registro do pacote: zero vulnerabilidades conhecidas na auditoria transitiva e licenças conferidas |
+| Segurança | Assinatura e alertas | Authenticode **NotSigned** por decisão de distribuição; detecção histórica sem diagnóstico conclusivo; não desativar proteção |
+| Distribuição | CI/build no SHA da tag, digest | [Local core #40164076301](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301) e [Protected distribution #40164076287](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287) aprovados; digest GitHub coincide com o registro de aceite |
+| Atualização | Instalação, upgrade, desinstalação e reinstalação | Ciclo aprovado no CI em perfil descartável; fixture de upgrade sintético não prova todas as versões reais |
+| Documentação | Guias atuais e 51 READMEs | Revisão técnica desta etapa; PT/EN e 49 idiomas restantes ainda precisam de harmonização T51 |
+| Ajuda web | URL, idioma, acessibilidade | URL existe no aplicativo; disponibilidade pública não verificada nesta etapa |
+
+## Checklist histórico anterior à publicação
+
+Os itens abaixo foram formulados durante os candidatos alfa e preservam sua evidência de época. Pendências de empacotamento anteriores ao build final foram superadas pela publicação da 1.0.0, sem promover retroativamente todos os testes de campo a aprovados. O procedimento genérico continua válido para futuras versões.
 
 ## Diferenças acrescentadas para o aceite 0.9.36–0.9.37
 
@@ -30,7 +32,7 @@
 - [ ] Inspecionar **novo ícone comum** no executável, janelas, instalador, extensões associadas e atalhos `.url`, em diferentes tamanhos e escalas de Windows.
 - [x] Confirmar que **Local core e Protected alpha distribution 0.9.37** concluíram com sucesso no mesmo SHA `f58b630`; é verificação automatizada, não aceite de campo.
 
-## Procedimento de aceite de release
+## Procedimento de aceite para próximas releases
 
 1. Fixar o commit candidato para testes (não usar automaticamente HEAD de uma branch mutável).
 2. Rodar CI Windows/Linux, auditoria de dependências, verificação de recursos e pacote protegido no mesmo commit.
@@ -46,7 +48,7 @@
 O release só estará pronto quando os responsáveis registrarem evidência para os critérios obrigatórios. Não alterar o número de versão para simular conclusão.
 
 
-## Aceite complementar antes da 1.0 — baseline 0.9.43
+## Aceite complementar histórico — baseline 0.9.43
 
 - [x] **Resolver falha SQLite/CI Windows da baseline 0.9.42:** corrigida pela abertura de schemas atualizados sem DDL repetida, documentada em [REGRESSION_0942.md](REGRESSION_0942.md); Local core 0.9.43 aprovado.
 - [x] **Local core e Protected alpha distribution aprovados no commit 0.9.43 `9fbec2a`**; [CI](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) e [distribuição](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) passaram. Uma futura 1.0 exige revalidar seu próprio SHA de lançamento.

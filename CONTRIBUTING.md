@@ -4,9 +4,9 @@ ZagoSheetsWin is free and open-source software under the MIT license. It is deve
 
 ## Which branch?
 
-As of 24 October 2026, **`feature/zagosheetswin`** contains the current C#/.NET application (alpha 0.9.48; RTL hotfix 08dbced has a dedicated CI run, while preceding UI distribution passed on another SHA); the default `main` historically carries the international README and 50 translations, not this application. **Choose your PR base deliberately.** Do not assume `main` contains a stable release. Version 1.0.0 has not been published.
+The stable **1.0.0** is published under tag `v1.0.0` at `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. `main` contains the released code plus later documentation. `feature/zagosheetswin` retains the release product commit. Choose the PR base deliberately and confirm the maintainer's intended development branch for new product changes.
 
-For software changes, branch from the current application branch; for documentation changes, prefer the current documentation consolidation branch while it is under review. Avoid mixing source refactors and documentation cleanup in the same commit.
+For software changes, use the maintainer-approved development base; for documentation changes, branch from the current `main` and target `main` in a documentation-only PR. Avoid mixing source refactors and documentation cleanup in the same commit.
 
 ## Prerequisites
 
@@ -80,13 +80,13 @@ A passing dependency audit, a SHA-256 checksum, and a signed binary are differen
 Historical engineering notes may remain in Portuguese; translating them is not a prerequisite for external contributors. Report security vulnerabilities responsibly rather than publishing secrets in a PR or issue.
 
 
-## Current 0.9.48 change-control expectations
+## Current 1.0.0 change-control expectations
 
-- **CSV/TSV v4:** 100,000 rows / 2,000,000 cells, with 1,000 columns and 20 MiB source/payload; v1–v3 unchanged. Test exported XML budget 128 MiB/160 MiB text-only, empty cells and literal values.
+- **CSV/TSV v4:** 100,000 rows / 2,000,000 cells, with 1,000 columns and 20 MiB source/payload; v1/v2 retain smaller limits; v3/v4 use the same current row/cell ceilings while preserving interpretation and payload semantics. Test exported XML budget 128 MiB/160 MiB text-only, empty cells and literal values.
 - **Backup management:** cleanup is **manual only**. Do not reintroduce automatic retention cleanup, quota rotation, capacity polling or maintenance after import without an explicit product decision. Retain atomic snapshot quota admission; quota failures preserve source and all earlier backup data.
 - **Concurrency:** different source identities progress concurrently; **there is no backup-capacity wait** and no global import queue. Keep locks on source identity and a short atomic quota/snapshot section.
 - **Google retry:** rate-limit 403 only for recognized API reasons on reads, not arbitrary 403 or remote POST.
-- **Release gates:** [Local core 39346495162](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495162) and [protected distribution 39346495298](https://github.com/zagozago/ZagoSheetsWin/actions/runs/39346495298) passed on the exact 0.9.43 SHA `9fbec2a`; still validate real Google imports, signed artifact status and 1.0 release commit separately.
+- **Release gates:** the published 1.0.0 passed [Local core #40164076301](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301) and [protected distribution #40164076287](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287) on its exact SHA. Preserve the published artifacts and tag; documentation changes do not require a rebuild. Future releases require their own verification. The 1.0.0 installer is NotSigned; never describe checksum verification as an Authenticode signature or CI as exhaustive live Google acceptance.
 
 - **Low-memory UI:** simulate `OutOfMemoryException` and verify minimal **Close** path without attempts to serialize logs or construct more controls; test home window fixed-size/minimize/restore and 500×192 client dimensions.
 - **Remote uncertainty:** marker reconciliation may perform two bounded read-only rechecks, never an extra POST/upload session. Avoid sensitive details in HTTP acknowledgment logs.

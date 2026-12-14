@@ -59,7 +59,7 @@
 
 **Open local spreadsheet files in Google Sheets from Windows.** ZagoSheetsWin is a free, open-source Windows application developed by **Zagotools** and derived from [Open in Google](https://github.com/SwatiK425/open-in-google).
 
-**Status: stable release 1.0.0 — [published on GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** The released application retains the functional behavior of the final 0.9.48 baseline. The release tag points to commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. This documentation is being reconciled with the stable release; historical alpha references remain pending editorial review.
+**Status: stable release 1.0.0 — [published on GitHub Releases](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** The released application retains the functional behavior of the final 0.9.48 baseline. The release tag points to commit `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`. The [release record](docs/RELEASE_1_0.md) and [current technical documentation](docs/README.md) describe the published version. The translated READMEs still require editorial synchronization.
 
 > Documentation translations are retained as snapshots. For up-to-date behavior, limits and safety restrictions, use this English README and the [current documentation index](docs/README.md). Availability of 51 interfaces does not imply that every translation has completed native editorial review.
 
@@ -86,7 +86,7 @@ There is **no bidirectional synchronization**: subsequent online edits are not c
 | `.csv` | Strict parser v4 with comma/semicolon/TAB/pipe, `sep=` first-line hint, single-column/headerless text and literal cells | Real ambiguity prompts contextual choice and preview; unsafe quoting/irregular width is rejected; remotely exported values must match for replacement |
 | `.tsv` | Text import with quoted/multiline fields and versioned interpretation | One-column TSV can be valid; confirmed mismatched values block replacement; legacy remote sessions keep their parser/payload |
 
-The file input limit remains **20 MiB** (and the normalized upload must also fit). For **new CSV/TSV v4 imports**, limits are **100,000 logical rows, 2,000,000 cells and 1,000 columns**; historical parser versions retain their original limits. Other formats retain **50,000 rows / 500,000 cells** as applicable. The text field limit is **32,767 characters**. For text-only verification, XML/package ceilings are higher (128 MiB per worksheet XML; 160 MiB expanded package), not for XLS/ODS/XLSX generally. Import success is **not** complete visual/functional fidelity. See [formats and limitations](docs/FORMATS_AND_LIMITS.md).
+The file input limit remains **20 MiB** (and the normalized upload must also fit). For **new CSV/TSV v4 imports**, limits are **100,000 logical rows, 2,000,000 cells and 1,000 columns**; v1/v2 retain smaller limits, while v3 and v4 share the current row/cell ceilings and retain their respective interpretation and payload semantics. Other formats retain **50,000 rows / 500,000 cells** as applicable. The text field limit is **32,767 characters**. For text-only verification, XML/package ceilings are higher (128 MiB per worksheet XML; 160 MiB expanded package), not for XLS/ODS/XLSX generally. Import success is **not** complete visual/functional fidelity. See [formats and limitations](docs/FORMATS_AND_LIMITS.md).
 
 ## Current import, recovery and UI behavior
 
@@ -98,11 +98,11 @@ The file input limit remains **20 MiB** (and the normalized upload must also fit
 
 **Backup policy (0.9.43):** **Cleanup is manual.** Neither expired nor quota-eligible completed backups are automatically removed, and the application no longer waits for other imports to free backup capacity. If a snapshot would exceed the quota, it fails promptly, preserves the original file, and directs the user to **Backups** to free eligible space. The **Clean expired** action uses the configured retention period; selection/deletion of completed backups is an explicit user action. Pending/unverified backups remain protected. Retention/quota values autosave; there is **no automatic cleanup toggle**. Multiple distinct source files can still import concurrently (no global import queue or file-count cap).
 
-**Reliability and memory (0.9.43):** Snapshot uploads use a single exact-size buffer rather than two full in-memory copies. Remote acknowledgments record numeric HTTP status only; uncertain creation is rechecked via the existing operation marker **without creating another document/session**. Existing Google account folders are validated without redundant GETs. Low-memory exceptions avoid costly diagnostics and offer **Close**. The home window remains fixed-size, keeps minimize enabled and cannot be maximized/resized. Its current 0.9.48 client dimensions are **540 × 190 px**, rather than the historical 500 × 192 px of 0.9.43.
+**Reliability and memory (0.9.43):** Snapshot uploads use a single exact-size buffer rather than two full in-memory copies. Remote acknowledgments record numeric HTTP status only; uncertain creation is rechecked via the existing operation marker **without creating another document/session**. Existing Google account folders are validated without redundant GETs. Low-memory exceptions avoid costly diagnostics and offer **Close**. The home window remains fixed-size, keeps minimize enabled and cannot be maximized/resized. The initial client size in 1.0.0 is **540 × 190 px**, before DPI and language-related height adjustments.
 
 **Consistent icon (0.9.37):** The app, installer, native windows, file associations and `.url` shortcuts share the supplied spreadsheet icon. Existing Zagotools logos and upstream MIT credits remain unchanged.
 
-## Improvements in alpha 0.9.44–0.9.48
+## Functional improvements inherited from 0.9.44–0.9.48
 
 **Pending operations (0.9.44):** Incomplete backups remain visible as **pending**. On a **later independent opening**, when an earlier operation has been safely resumed/reconciled and its Google document is confirmed absent, a fresh import may start while retaining the previous backup, remote association and history. This is not triggered for a simultaneous opening, ambiguous/failed remote checks, or a retry within the same user opening. A pending item is not proof that its original bytes may be discarded.
 
@@ -110,7 +110,7 @@ The file input limit remains **20 MiB** (and the normalized upload must also fit
 
 **Final UI adjustments (0.9.48):** Installer language selector dimensions and branded side panel, backup sidebar width and meter bounds, smaller *body* text (headings unchanged), vertically aligned buttons and local-language error wrapping. **Select all / Clear selection** use 32-item native UI batches with a temporary spinner and no change to what may be deleted. A redundant header selection control was removed while row checkboxes remain. Latest visual polish aligns the home folder icon, arrow wrapping in **More actions**, bold prefixes in recovery summaries and shortcut tips. The current RTL hotfix keeps physical insets on Home/Settings in mirrored layouts; it does not change file processing.
 
-**Scope and validation:** [0.9.47 implementation notes](docs/implementation/refinement-20261024.md) and [0.9.48 visual acceptance notes](docs/implementation/final-ui-20261024.md) document reference designs and offline native checks. [Protected distribution 40120263404](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40120263404) succeeded for an earlier 0.9.48 UI commit, and [Local core 40121298442](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40121298442) succeeded for its documentation follow-up; **the RTL hotfix at 08dbced has a separate CI run and should not inherit either result**. Native preview and CI coverage do not establish end-to-end Google acceptance.
+**Scope and validation:** the published 1.0.0 is based on 0.9.48, including the [approved RTL hotfix](docs/implementation/rtl-insets-20261024.md). [Local core #40164076301](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301) and [protected distribution #40164076287](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287) passed on the release commit (protected build attempt 2). The release record reports 407 passing tests and 1 not executed; offline CI and the recorded maintainer acceptance do not prove every real Google conversion or recovery scenario. See [release status](docs/RELEASE_STATUS.md).
 
 ## Installation and first use
 
@@ -152,7 +152,7 @@ The Windows application and installer provide **51 language selections**, follow
 - [User guide](docs/USER_GUIDE.md)
 - [Current architecture](docs/ARCHITECTURE_CURRENT.md)
 - [Official 1.0 release and acceptance record](docs/RELEASE_1_0.md)
-- [Historical 0.9.48 baseline and CI evidence — editorial update pending](docs/RELEASE_STATUS.md)
+- [Current 1.0.0 status, release and CI evidence](docs/RELEASE_STATUS.md)
 - [Alpha 0.9.36 import review and verified test scope](docs/IMPORT_REVIEW_0936.md)
 - [0.9.44–0.9.48 implementation and UI acceptance record](docs/implementation/final-ui-20261024.md), [0.9.47 translation mapping](docs/implementation/refinement-20261024.md), [0.9.43 backend regression](docs/REGRESSION_0943.md), and [stable-release readiness](docs/PRE_RELEASE_CHECKLIST.md)
 - [Formats and limits](docs/FORMATS_AND_LIMITS.md)

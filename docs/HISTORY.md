@@ -1,4 +1,4 @@
-# Histórico preservado do desenvolvimento alfa
+# Histórico preservado — desenvolvimento alfa e lançamento 1.0.0
 
 **Este índice reúne documentos históricos. Eles não são instruções atuais de instalação nem declaração de funcionalidades já disponíveis.** Não remover ou mover arquivos antigos sem revalidar links de PRs, commits, issues, READMEs traduzidos e licenças.
 
@@ -55,3 +55,9 @@
 Os arquivos `I18N_INTEGRATION.md`, `diagnostics-and-trashed-associations.md` e `SECURITY_REVIEW_0930.md` são referências técnicas datadas e podem auxiliar a implementação, mas devem sempre ser comparados ao código do commit investigado.
 
 **Documentos vigentes:** [índice atual](README.md), [manual](USER_GUIDE.md), [limites](FORMATS_AND_LIMITS.md) e [CHANGELOG](../CHANGELOG.md).
+
+## Primeira versão estável — 1.0.0
+
+- [Release publicada em 13/12/2026](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0) — promoção funcional da 0.9.48 sem mudança de algoritmos, incluindo o hotfix RTL.
+- [Registro de preparação, aceite e publicação](RELEASE_1_0.md) — evidência do pacote oficial e limitações do CI.
+- [Estado vigente](RELEASE_STATUS.md) — referência para usuários e contribuidores.
