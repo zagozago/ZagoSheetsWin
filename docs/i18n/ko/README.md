@@ -1,17 +1,5 @@
 # ZagoSheetsWin
 
-> ⚠️ **Alpha 0.9.48 — current safety notice in English; full editorial translation pending.**
->
-> 스프레드시트를 Google Sheets에서 열었습니다. 원본 파일은 바로가기로 대체되었습니다. 원본을 복구하려면 백업을(를) 여세요.
->
-> **CSV/TSV v4:** up to **2,000,000 cells**, 100,000 logical rows, 1,000 columns and 20 MiB input/payload, subject to other limits. A mismatch in Google-exported cell values **blocks source replacement**. For XLS/ODS, complex content may change even when a verified import replaces the local original with a shortcut.
->
-> **Backups in 0.9.48:** **cleanup is MANUAL ONLY** — not automatic by age or quota. When there is not enough backup capacity, import fails promptly and **preserves the original file and existing backups**. Use **Backups → Clean expired** or explicitly remove eligible completed backups to free space. No quota wait, automatic rotation, or global import queue. Different files may be processed in parallel.
->
-> **Recovery 0.9.44:** a later **independent** opening may start a fresh import only if earlier pending Google document absence is verified; the old backup/history remain protected. Network errors, uncertain responses and concurrent retries do not authorize duplicates. **UI 0.9.45–0.9.48:** refined settings/first use, local 51-language texts, three collapsible backup panels, checkboxes reflecting selection, bulk actions in 32-item batches, visual/installer updates and RTL action insets on Home/Settings. These UI changes do not change the manual backup policy.
->
-> **Reliability:** lower-memory upload buffering, bounded remote-marker rechecks without duplicate creation, minimal **Close** screen on low-memory failures, and a shorter fixed-size home window. [native UI CI](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40121298442) and [protected alpha distribution](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40120263404) passed on earlier 0.9.48 commits; the final RTL hotfix `08dbced` has a [separate CI run](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40126683024), so consult the [current status](../../RELEASE_STATUS.md). Real Google acceptance remains pending. This is **not** a 1.0.0 release. Some content below may describe older behavior. Read the [current English README](../../../README.md) and [Portuguese user guide](../../USER_GUIDE.md) for current instructions.
-
 <details>
 <summary>🌐 문서 언어 · 언어 선택</summary>
 
@@ -69,97 +57,115 @@
 
 </details>
 
-**Windows의 로컬 스프레드시트 파일을 Google 스프레드시트에서 바로 여세요.**
+**Windows에서 로컬 스프레드시트 파일을 Google 스프레드시트로 열 수 있습니다.** ZagoSheetsWin은 **Zagotools**에서 개발한 무료 오픈 소스 Windows 애플리케이션이며, [Open in Google](https://github.com/SwatiK425/open-in-google)을 기반으로 합니다.
 
-ZagoSheetsWin은 로컬 스프레드시트를 간단하게 여는 가벼운 Windows 애플리케이션입니다.
+**상태: 안정 버전 1.0.0 — [GitHub Releases에 공개됨](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** 공개된 앱은 최종 기준 버전 0.9.48의 기능적 동작을 유지합니다. 릴리스 태그는 커밋 `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4`을 가리킵니다. [릴리스 기록](../../RELEASE_1_0.md)과 [현재 기술 문서](../../README.md)에 공개 버전이 설명되어 있습니다.
 
-**파일 더블클릭 → 업로드 및 변환 → Google 스프레드시트에서 열기**
+> 이 한국어 README는 1.0.0의 영어 및 브라질 포르투갈어 문서와 일치하도록 업데이트되었습니다. 다른 언어 페이지에는 이전 정보가 남아 있을 수 있으므로 각 페이지의 버전 안내를 확인하세요. 51개 인터페이스 언어를 제공한다는 것이 모든 번역이 원어민의 편집 검토를 마쳤다는 의미는 아닙니다.
 
-가져오기에 성공하면 원본 파일을 Google 스프레드시트로 연결되는 인터넷 바로 가기(`.url`)로 교체하면서 복구 가능한 원본 백업을 로컬에 보관할 수 있습니다.
+## 작동 방식
 
-목표는 로컬 스프레드시트 파일을 Google 스프레드시트에서 여는 과정이 Windows 기본 앱처럼 자연스럽게 느껴지도록 하는 것입니다.
+Google 계정을 인증하고 Windows에서 지원되는 파일 형식을 연결한 후, 앱에서 스프레드시트를 열거나 파일을 두 번 클릭합니다.
 
-## 주요 기능
+1. ZagoSheetsWin이 로컬 파일을 검증하고 복구 가능한 백업을 만듭니다.
+2. 앱은 공식 Google Drive API를 통해 파일을 가져와 Google 스프레드시트의 기본 형식 문서로 변환합니다.
+3. 교체가 허용되고 검증을 통과하면 앱은 **원래 폴더에** 인터넷 바로 가기 `.url`을 만들고 해당 위치에서 원본 파일을 제거합니다. 복구 가능한 백업은 앱의 전용 로컬 저장소에 남습니다.
+4. 브라우저에서 Google 스프레드시트 문서를 엽니다. 이후 같은 바로 가기를 열면 다시 업로드하지 않고 원격 문서에 바로 접근합니다.
 
-ZagoSheetsWin은 Windows 파일과 Google 스프레드시트를 연결합니다. 지원되는 파일을 열면 다음 작업을 수행할 수 있습니다.
+교체 여부는 **사용자 설정과 안전 검사**에 따라 달라집니다. **CSV/TSV**의 경우 Google에서 내보낸 셀 값에 차이가 있으면 **교체가 차단됩니다**. **XLS/ODS 및 기타 지원되는 비텍스트 형식의 변환**에서는 완전한 재현성을 보장하지 않습니다. 필수 무결성 검사와 원격 문서 검사를 통과하더라도 동등성이 입증되지 않은 복잡한 수식, 값 또는 기능이 변환될 수 있으며 원본 파일이 바로 가기로 교체될 수도 있습니다. **검증된 로컬 백업**으로 원래 바이트를 복구할 수 있습니다. 특히 XLS 또는 ODS를 사용할 때는 **Google 스프레드시트에서 결과를 확인하세요**. 원본 파일을 제자리에 유지하려면 열기 전에 **복사본으로 가져오기**를 선택하세요. 동기화 및 네트워크 보호 기능이나 치명적인 검증 실패로 인해 원본이 유지되거나 작업이 차단될 수 있습니다. Windows에서 **읽기 전용**으로 표시된 파일은 제거하지 못할 수 있으며, 앱은 오류를 알리고 원본과 기존 백업을 보존합니다.
 
-- 파일을 인식하고 검증
-- 복구 가능한 백업 생성
-- Google 공식 API를 통해 Google Drive로 직접 업로드
-- Google 스프레드시트 기본 문서로 변환
-- 기본 브라우저에서 결과 열기
-- Google 문서를 가리키는 로컬 `.url` 바로 가기 생성
-- 이후 같은 파일을 열 때 중복 업로드 방지
+**양방향 동기화는 지원하지 않습니다**. 이후 온라인에서 편집한 내용은 원본 Excel/ODS/CSV/TSV 파일이나 최초 백업에 다시 기록되지 않습니다. 로컬 파일이 변경되어도 ZagoSheetsWin이 원격 Google 스프레드시트 문서를 알림 없이 덮어쓰지 않습니다.
 
-Drive에 수동으로 올리거나 브라우저에서 파일을 찾거나 변환을 반복할 필요가 없습니다.
+## 지원하는 스프레드시트 형식
 
-## 지원 형식
+| 입력 형식 | 현재 동작 | 중요 제한 사항 |
+|---|---|---|
+| `.xlsx` | Google 스프레드시트 기본 형식으로 가져오기. 조건을 충족한 로컬 파일은 바로 가기로 교체 가능 | VBA 및 매크로 미지원. 외관과 기능의 동등성은 보장되지 않음 |
+| `.xls` | 바이너리 Excel 파일을 로컬에서 XLSX로 변환. 확장자가 `.xls`인 일부 HTML 내보내기 파일은 표로 읽음 | 일부 수식, 값, 고급 기능이 변경될 수 있음. 가져오기에 성공해도 원본이 교체될 수 있음. 백업으로 원본 바이트 복구 가능. VBA 및 매크로는 유지되지 않음 |
+| `.ods` | 실제 OpenDocument 패키지를 검사하고 원본 ODS 바이트로 가져옴. 끝부분의 희소한 빈 셀은 메모리에 확장하지 않고 처리 | 교체가 성공해도 복잡한 수식, 날짜, 스타일 및 병합 셀이 변경될 수 있음. 유효하지 않거나 HTML의 이름만 `.ods`로 바꾼 파일은 거부. 실제 Google 환경의 종단 간 검증은 아직 완료되지 않음 |
+| `.csv` | 엄격한 v4 파서: 쉼표, 세미콜론, TAB, 세로줄, 첫 줄의 `sep=` 힌트, 단일 열 및 머리글 없는 텍스트, 리터럴 셀 값 지원 | 실제 모호성이 있으면 상황에 따른 선택 및 미리 보기 제공. 안전하지 않은 따옴표 처리나 불규칙한 열 수는 거부. 교체하려면 원격에서 내보낸 값이 일치해야 함 |
+| `.tsv` | 따옴표로 묶인 필드 및 여러 줄 필드를 지원하는 텍스트 가져오기. 해석 방식은 버전별로 관리 | 단일 열 TSV도 유효할 수 있음. 값의 불일치가 확인되면 교체 차단. 이전 원격 세션은 기존 파서 및 업로드 데이터를 유지 |
 
-현재 개발 대상: `.xlsx`, `.xls`, `.ods`, `.csv`, `.tsv`.
+입력 파일 크기 제한은 **20 MiB**입니다(정규화된 업로드 데이터도 이 제한을 충족해야 함). **새 CSV/TSV v4 가져오기**의 제한은 **100,000개의 논리적 행, 2,000,000개의 셀 및 1,000개의 열**입니다. v1/v2는 더 작은 제한을 유지하고, v3와 v4는 현재 행 및 셀 제한을 공유하되 각각의 해석 및 업로드 데이터 규칙을 유지합니다. 다른 형식에는 해당되는 경우 **50,000행 / 500,000셀** 제한이 유지됩니다. 텍스트 필드당 최대 **32,767자**입니다. 텍스트 형식 검증에 한하여 XML 및 패키지 제한이 더 높습니다(워크시트 XML당 128 MiB, 압축 해제된 패키지 160 MiB). 일반적인 XLS/ODS/XLSX에는 적용되지 않습니다. 가져오기 성공이 외관과 기능의 완전한 재현을 의미하지는 않습니다. [형식 및 제한 사항](../../FORMATS_AND_LIMITS.md)을 참조하세요.
 
-일부 형식에는 호환성 제한이 있습니다. 안전하게 보존할 수 없는 기능이 포함된 파일은 데이터가 사용자 몰래 손실되지 않도록 신중하게 처리합니다.
+## 현재 가져오기, 복구 및 UI 동작
 
-## Windows 전용 설계
+**텍스트 가져오기(0.9.36–0.9.41):** CSV/TSV는 쉼표, 세미콜론, TAB, 세로줄, 정확한 따옴표 및 여러 줄 필드 처리, 단일 열 및 머리글 없는 입력, 선택적인 첫 줄 `sep=` 힌트, 실제로 모호한 구분 기호에 대한 세 행 미리 보기 및 상황별 선택, 제한된 Windows-1252 대체 처리를 지원합니다. 작업마다 해석 및 업로드 데이터 버전을 관리하며, **기존 원격 가져오기를 알림 없이 다시 해석하지 않습니다**. 새 CSV/TSV 가져오기는 입력 및 업로드 크기와 기타 제한을 충족하는 범위에서 최대 **100,000개의 논리적 행 및 2,000,000개의 셀**을 포함할 수 있습니다. **CSV/TSV에서 Google이 내보낸 셀 값이 일치하지 않으면 교체가 차단됩니다**. 복잡한 XLS/ODS의 재현성 차이는 별도의 0.9.33 정책에 따라 경고로 처리됩니다.
 
-ZagoSheetsWin은 Windows용으로 개발되었으며 **연결 프로그램(Open with)**, 파일 형식 등록, 더블클릭 열기, 선택적 파일 탐색기 연동, Windows 기본 설치 프로그램을 지원합니다.
+**명시적 복구(0.9.36):** **백업 → 추가 작업 → 새 문서로 다시 가져오기**에서 이전에 잘못 읽은 CSV/TSV의 해석 방식을 선택합니다. 앱은 검증된 원본 백업을 읽고 **별도의** Google 스프레드시트 문서를 만듭니다. 기존 문서, 해당 바로 가기 및 최초 작업은 변경되지 않습니다. 복구에는 원본 백업이 필요합니다.
 
-사용자 몰래 Windows 기본 앱을 변경하지 않습니다. 파일 연결은 사용자가 제어합니다.
+**실패 처리(0.9.36–0.9.39):** 창을 최소화했다가 복원해도 오류 메시지가 표시됩니다. 늦게 도착한 진행 정보는 최종 실패 상태를 덮어쓰지 않으며, 진단은 현재 시도와 전체 기록을 구분합니다. 영구적으로 유효하지 않은 원본은 자동 재시도하지 않습니다. 구분 기호가 실제로 모호하면 **구분 기호 선택** 작업과 미리 보기가 표시됩니다. 원격 업로드 완료 여부가 불확실하면 **기존** 작업 마커를 통해 대조하고 무조건 다시 만들지 않습니다. 누락된 바로 가기는 재업로드하지 않고 작업 저널에서 안전하게 복구할 수 있습니다.
 
-## 안전을 고려한 설계
+**백업 정책(0.9.43):** **정리는 수동으로만 수행됩니다.** 보존 기간이 만료되었거나 할당량에 따라 삭제할 수 있는 완료된 백업도 자동으로 제거하지 않습니다. 다른 가져오기가 백업 용량을 확보할 때까지 기다리지도 않습니다. 스냅샷이 할당량을 초과할 경우 즉시 실패하며 원본 파일을 보존하고 **백업**으로 이동하여 삭제 가능한 공간을 확보하도록 안내합니다. **만료된 백업 정리**는 설정된 보존 기간을 기준으로 하며, 완료된 백업의 선택 및 삭제는 명시적인 사용자 작업입니다. 보류 중이거나 검증되지 않은 백업은 계속 보호됩니다. 보존 기간과 할당량은 자동 저장되며, **자동 정리 전환 기능은 없습니다**. 서로 다른 원본 파일은 계속 병렬로 가져올 수 있습니다(전역 가져오기 대기열 또는 파일 수 제한 없음).
 
-로컬 파일 교체는 복구 가능한 작업으로 취급합니다. 원본 파일을 폴더에서 제거하기 전에 확인하는 항목은 다음과 같습니다.
+**안정성 및 메모리(0.9.43):** 스냅샷 업로드에는 메모리 내 두 개의 완전한 복사본 대신 정확한 크기의 버퍼 하나를 사용합니다. 원격 응답은 숫자 HTTP 상태 코드만 기록합니다. 생성 결과가 불확실할 경우 기존 작업 마커로 **다른 문서나 세션을 생성하지 않고** 다시 확인합니다. 기존 Google 계정 폴더는 불필요한 GET 요청 없이 검증합니다. 메모리 부족 예외에서는 비용이 큰 진단을 피하고 **닫기**를 제공합니다. 홈 창은 고정 크기이며 최소화할 수 있지만 최대화하거나 크기를 조절할 수 없습니다. 1.0.0의 초기 클라이언트 영역은 **540 × 190 px**입니다(DPI 및 언어에 따른 높이 조정 전).
 
-1. 복구 가능한 백업이 존재함
-2. Google 스프레드시트 문서가 정상적으로 생성됨
-3. 로컬 연결 정보가 영구 저장됨
-4. 인터넷 바로 가기 작성과 검증이 완료됨
+**일관된 아이콘(0.9.37):** 앱, 설치 프로그램, 기본 Windows 창, 파일 연결 및 `.url` 바로 가기는 제공된 스프레드시트 아이콘을 공통으로 사용합니다. 기존 Zagotools 로고 및 원본 프로젝트의 MIT 저작권 표기는 변경하지 않습니다.
 
-작업에 실패하면 원본 파일은 그대로 보존됩니다.
+## 0.9.44–0.9.48에서 이어받은 기능 개선
 
-> 사용자 모르게 데이터를 절대 삭제하지 않습니다.
+**보류 중인 작업(0.9.44):** 완료되지 않은 백업은 **보류 중**으로 표시됩니다. **나중에 별도로 파일을 여는 경우**, 이전 작업이 안전하게 재개 또는 대조되었고 해당 Google 문서가 존재하지 않음이 확인되면 이전 백업, 원격 연결 및 기록을 보존하면서 새 가져오기를 시작할 수 있습니다. 동시에 열거나 원격 검사에 실패 또는 불확실성이 있거나 동일한 열기 작업에서 재시도하는 경우에는 적용되지 않습니다. 보류 상태가 원본 바이트를 폐기해도 된다는 증거는 아닙니다.
 
-## 백업
+**새롭게 설계된 Windows 인터페이스(0.9.45–0.9.47):** 일관된 시각적 제목, 컨트롤 정렬, 설정, 고급 옵션, 최초 사용 마법사, 정보/라이선스 및 백업 카드가 개선되었습니다. 복구 사이드바에는 서로 독립적이며 처음에는 접혀 있는 **설정**, **사용된 공간**, **팁** 영역이 있습니다. 확인란은 실제 선택된 행을 반영합니다. 저장 공간 지표는 실제 데이터를 표시하며 할당량 정책을 변경하지 않습니다. 0.9.47의 문구 개선에는 승인된 CSV의 **기존 51개 언어에 걸친 85개 문자열**이 사용되었으며 언어를 추가하거나 제거하지 않았습니다. 최초 사용 마법사는 세 단계로 유지됩니다.
 
-원본 파일을 바로 가기로 교체하기 전에 개인 로컬 백업 공간에 보관할 수 있습니다. 백업의 저장 용량 한도, 보관 기간, 정리 기능을 설정할 수 있습니다.
+**최종 UI 조정(0.9.48):** 설치 프로그램 언어 선택기의 크기 및 브랜드 사이드 패널, 백업 사이드바 너비 및 용량 표시 범위, 더 작은 *본문* 글자 크기(제목은 그대로), 버튼의 세로 정렬 및 현지화된 오류 메시지 줄바꿈을 조정했습니다. **모두 선택 / 선택 해제**는 기본 UI에서 32개 항목씩 처리하고 임시 회전 표시기를 사용하며 삭제 가능 조건을 변경하지 않습니다. 머리글의 중복 선택 컨트롤을 제거하되 각 행의 확인란은 유지했습니다. 최종 시각적 개선은 홈 폴더 아이콘의 정렬, **추가 작업** 화살표의 줄바꿈, 복구 요약 및 바로 가기 팁의 앞부분 굵은 표시를 포함합니다. 현재 RTL 수정은 좌우 반전된 홈/설정 화면의 물리적 여백을 유지하며 파일 처리 방식은 변경하지 않습니다.
 
-백업은 최초로 가져온 원본 파일을 보호합니다. **양방향 동기화가 아닙니다.** 이후 Google 스프레드시트에서 편집한 내용은 원본 파일로 다시 기록되지 않습니다.
+**범위 및 검증:** 공개된 1.0.0은 [승인된 RTL 수정](../../implementation/rtl-insets-20261024.md)을 포함한 0.9.48을 기반으로 합니다. 릴리스 커밋에서 [Local core #40164076301](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301)과 [보호된 배포 #40164076287](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287)이 성공했습니다(보호된 빌드의 두 번째 시도). 릴리스 기록은 407개 테스트 통과 및 1개 미실행을 보고합니다. 오프라인 CI와 유지 관리자의 기록된 인수 확인은 모든 실제 Google 변환 및 복구 시나리오를 입증하지 않습니다. [릴리스 상태](../../RELEASE_STATUS.md)를 참조하세요.
 
-## 개인정보 보호 및 Google 접근
+## 설치 및 최초 사용
 
-ZagoSheetsWin은 PC에서 Google API와 직접 통신합니다.
+1. [공식 1.0.0 릴리스](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0)에서 `ZagoSheetsWin-Setup-win-x64.exe`와 `SHA256SUMS.txt`, `build-info.json`을 다운로드합니다. 공개된 SHA-256 및 빌드 메타데이터를 확인하세요. 공식 보호 빌드는 [실행 40164076287, 두 번째 시도](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287)입니다. 설치 프로그램에는 **Authenticode 서명이 없습니다**. 알 수 없는 게시자 또는 평판 관련 경고가 나타날 수 있습니다. 체크섬은 공개된 참조 값과 바이트가 일치하는지 확인할 뿐, 게시자의 신원이나 악성 코드가 없음을 증명하지 않습니다. Windows 보안 기능을 끄지 마세요. 명시적인 악성 코드 탐지는 별도로 조사해야 합니다.
+2. Windows 11 x64에서 `ZagoSheetsWin-Setup-win-x64.exe`를 실행합니다. 사용자별 설치이며 Windows 기본 연결을 수동으로 편집할 필요는 없습니다.
+3. 브라우저에서 Google 인증을 포함한 세 페이지의 최초 사용 마법사를 완료합니다. 데스크톱 OAuth 구성이 포함된 일반 배포 빌드에는 별도의 Google Cloud 프로젝트를 만들 필요가 없습니다.
+4. **Windows 설정 → 앱 → 기본 앱**에서 두 번 클릭하여 열고 싶은 지원 확장자에 ZagoSheetsWin을 선택합니다. 앱은 선택 가능한 옵션으로 등록되지만 기본 설정을 알림 없이 변경하지 않습니다.
+5. 삭제해도 되는 테스트용 스프레드시트로 시작하여 생성된 Sheets 문서, 로컬 바로 가기, 백업 및 복원을 확인합니다.
 
-- 스프레드시트 내용이 Zagotools 서버로 전송되지 않습니다.
-- OAuth 토큰은 Windows 보안 기능으로 보호하여 로컬에 저장합니다.
-- `drive.file` 권한 범위는 앱으로 생성하거나 연 파일로 접근을 제한합니다.
-- 가져오기 과정에 분석 추적이 필요하지 않습니다.
+앱에는 세 페이지의 최초 사용 마법사와 별도로 네 페이지의 기본 제공 자습서가 있습니다. 홈 화면의 **도움말** 버튼은 언어별 Zagotools URL을 열지만 **해당 웹 페이지의 접근 가능 여부는 확인되지 않았습니다**. 신뢰할 수 있는 절차는 GitHub의 버전별 가이드를 사용하세요. 기본 외관은 **밝은 테마**이며 어두운 테마도 선택할 수 있습니다.
 
-개인정보 처리방침 및 이용 약관: https://zagotools.top/legal.html
+현재 절차는 [사용자 가이드](../../USER_GUIDE.md) 및 [문제 해결](../../TROUBLESHOOTING.md)을 참조하세요. **이 앱을 설치할 때 `SETUP.md`를 따르지 마세요.** 이 파일은 원본 프로젝트의 이전 PowerShell 도구를 설명합니다.
 
-## 프로젝트 상태
+## 백업 및 복구
 
-ZagoSheetsWin은 현재 개발 중인 **알파 소프트웨어**입니다. Windows → Google 스프레드시트 핵심 흐름은 작동하며 설치, 복구, 형식 호환성, 다국어 지원, 사용자 경험을 계속 개선하고 있습니다. 첫 안정 버전 출시 전 변경될 수 있습니다.
+재현성이 불확실한 변환의 경우에도 교체 전에 원본 바이트의 스냅샷을 보존합니다. 기본 정책은 **30일 보존 기간** 및 **200 MB 저장 공간 할당량**이며 **1,000 MB (1 GB)**까지 설정할 수 있습니다. **1.0.0에서는 자동 정리를 수행하지 않습니다**(0.9.43에서 도입된 정책). 사용자가 삭제할 백업을 직접 선택하거나 **만료된 백업 정리**를 실행해야 합니다. 보존 기간 기준은 해당 수동 작업의 삭제 가능 여부를 결정할 뿐 예약 삭제를 의미하지 않습니다. 백그라운드 서비스나 할당량에 따른 자동 순환 전환 기능은 없습니다. 보존 기간 및 할당량 설정은 **자동 저장됩니다**. 할당량이 가득 차면 **완료된 백업을 삭제하거나 원본을 변경하지 않고 새 스냅샷 생성을 차단**하고 수동 정리를 안내합니다. 목록에는 정렬 가능한 **파일, 날짜, 크기, 상태** 열과 좁은 확인란 열이 있습니다. **각 행의 확인란은 기본 선택 상태를 반영**하며(Ctrl/Shift 포함), 일괄 작업은 실제 선택된 행에 적용됩니다. **모두 선택** 및 **선택 해제**는 UI 스레드에서 작은 단위로 실행되며 임시 회전 표시기를 사용하지만 백업의 삭제 가능 조건을 바꾸지 않습니다. 선택한 백업을 삭제하려면 확인이 필요하며 보류 작업에는 더 강력한 보호가 적용됩니다. 교체 성공 후에는 **백업** 버튼과 지속적으로 저장되는 **다시 표시하지 않기** 옵션이 있는 로컬 확인 메시지가 나타납니다(동시에 하나만 표시).
+
+**백업/복구**에서 새로운 로컬 위치로 복원하고, 기존 작업을 복사본으로 계속하며, 조건에 맞는 교체를 완료하고, 개인정보가 필터링된 진단 정보를 내보낼 수 있습니다. 문제 해결을 위해 `%LOCALAPPDATA%\SheetsWindows`를 삭제하지 마세요. 이 폴더에는 복구 상태가 저장됩니다. 제거 프로그램은 로컬 상태와 Google 문서를 의도적으로 보존합니다.
+
+## Google, 보안 및 개인정보 보호
+
+앱은 PKCE를 포함하는 데스크톱 OAuth 흐름과 Google Drive 범위 `https://www.googleapis.com/auth/drive.file`을 사용합니다. 사용자 토큰은 Windows DPAPI로 로컬에서 보호됩니다. 스프레드시트 내용은 Zagotools 서버를 거치지 않고 Google API에 직접 전송됩니다. 진단 파일에는 셀 내용, OAuth 토큰 또는 Google 계정 식별자가 포함되지 않습니다. 제안된 진단 **파일 이름**에는 정제된 로컬 원본 파일의 기본 이름이 포함될 수 있으므로 공유 전에 파일 이름을 확인하세요.
+
+소스 코드는 **MIT 라이선스**로 제공되며 Swati K / [Open in Google](https://github.com/SwatiK425/open-in-google)의 저작권 및 출처 표기를 유지합니다. 타사 라이브러리에는 별도 라이선스 조건이 적용될 수 있습니다. [LICENSE](../../../LICENSE), [ATTRIBUTION.md](../../../ATTRIBUTION.md), [NOTICE.md](../../../NOTICE.md) 및 [타사 고지](../../../third-party/NOTICE.md)를 참조하세요.
+
+개인정보 보호 및 약관: [개인정보 보호](https://zagotools.top/legal.html#privacidade), [이용 약관](https://zagotools.top/legal.html#termos), [라이선스](https://zagotools.top/legal.html#licencas). 앱에는 웹 도움말 URL이 포함되어 있지만 **여기서는 공개 접근 가능 여부가 확인되지 않았습니다**. 당분간 버전별 [문서 색인](../../README.md)을 사용하세요.
+
+## 현재 인터페이스 설정
+
+고급 옵션에는 Google 클라이언트 설정, 폴더/동기화 설정, 교체 동의 및 XLS 전용 교체 설정이 있습니다. **전역 형식 및 텍스트 설정 영역은 0.9.32에서 제거되었습니다**. 다섯 가지 형식은 계속 지원됩니다. 기존 텍스트 설정은 이전 작업에 사용할 수 있으며, **0.9.36에서 도입된 가져오기별 텍스트 선택기**는 입력의 모호성으로 결정이 필요한 경우 또는 명시적인 복구 시 표시됩니다. 제거된 전역 설정 영역을 복원하는 기능은 아닙니다.
+
+## 언어 및 접근성
+
+Windows 앱과 설치 프로그램은 `i18n/locales.json`의 T51 표준 순서에 따른 **51개 언어 선택지**를 제공합니다. 선택된 언어는 유지되며 자동 선택은 Windows 기본 설정을 따릅니다. 관련 언어의 오른쪽에서 왼쪽으로 읽는 레이아웃, Windows 대체 글꼴, 기본 UI 컨트롤 및 밝은/어두운 테마를 지원합니다. 현지화 패키지 및 자동화된 검사는 각 번역의 편집 품질을 보증하지 않습니다.
+
+## 프로젝트 문서 및 개발
+
+- [문서 색인: 현재 및 이전 기록](../../README.md)
+- [사용자 가이드](../../USER_GUIDE.md)
+- [현재 아키텍처](../../ARCHITECTURE_CURRENT.md)
+- [공식 1.0 릴리스 및 인수 기록](../../RELEASE_1_0.md)
+- [현재 1.0.0 상태, 릴리스 및 CI 증거](../../RELEASE_STATUS.md)
+- [알파 0.9.36 가져오기 검토 및 검증된 테스트 범위](../../IMPORT_REVIEW_0936.md)
+- [0.9.44–0.9.48 구현 및 UI 인수 기록](../../implementation/final-ui-20261024.md), [0.9.47 번역 매핑](../../implementation/refinement-20261024.md), [0.9.43 백엔드 회귀 검사](../../REGRESSION_0943.md), [안정 버전 릴리스 준비](../../PRE_RELEASE_CHECKLIST.md)
+- [형식 및 제한](../../FORMATS_AND_LIMITS.md)
+- [문제 해결](../../TROUBLESHOOTING.md)
+- [안정 버전 릴리스 준비 체크리스트](../../PRE_RELEASE_CHECKLIST.md)
+- [변경 기록(안정 버전 및 과거 개발 주요 단계)](../../../CHANGELOG.md)
+- [기여 안내](../../../CONTRIBUTING.md)
+- [과거 개발 기록](../../HISTORY.md)
 
 ## Open in Google과의 관계
 
-ZagoSheetsWin은 [SwatiK425](https://github.com/SwatiK425)의 [Open in Google](https://github.com/SwatiK425/open-in-google)에서 파생된 프로젝트입니다. 원본은 초기 기반과 영감을 제공했습니다.
-
-이후 ZagoSheetsWin은 고유한 아키텍처, 설치 프로그램, 사용자 인터페이스, 백업 및 복구, 파일 연결, 형식 처리, 로컬 파일을 Google 스프레드시트로 여는 경험을 갖춘 독립 Windows 앱으로 발전했습니다. 원본 프로젝트는 독립적이며 범용 개선 사항은 필요에 따라 upstream에 기여할 수 있습니다.
-
-## 오픈 소스
-
-ZagoSheetsWin은 무료 오픈 소스 소프트웨어입니다. 원본 Open in Google 코드의 저작권 표시와 라이선스 조건을 유지하고, ZagoSheetsWin / Zagotools의 후속 개발을 구분합니다.
-
-- [LICENSE](../../../LICENSE)
-- [ATTRIBUTION.md](../../../ATTRIBUTION.md)
-- [NOTICE.md](../../../NOTICE.md)
-- [third-party/NOTICE.md](../../../third-party/NOTICE.md)
-
-## 라이선스
-
-MIT 라이선스. 자세한 내용은 [LICENSE](../../../LICENSE)를 참고하세요.
+**Swati K (SwatiK425)**의 **[Open in Google](https://github.com/SwatiK425/open-in-google)**을 기반으로 파생되었습니다. 감사된 원본 프로젝트 참조는 `124419b9ffce1f42c696ab9068fa9db6a4a9c199`입니다. ZagoSheetsWin은 C#/.NET 기반 Windows 앱, 복구 저널, 설치 프로그램 및 Google 스프레드시트 통합을 갖춘 독립적인 발전 형태입니다. 원본 프로젝트는 독립적이며 이 포크를 지지한다고 표현하지 않습니다.
 
 ---
 
-**ZagoSheetsWin — Zagotools 프로젝트**
-
-실제 문제를 해결하는 작은 소프트웨어.
+**ZagoSheetsWin — Zagotools.** 실제 문제를 해결하는 작은 소프트웨어.

@@ -1,17 +1,5 @@
 # ZagoSheetsWin
 
-> ⚠️ **Alpha 0.9.48 — current safety notice in English; full editorial translation pending.**
->
-> E-tablo Google Sheets'te açıldı. Asıl dosyanın yerine bir kısayol oluşturuldu. Dosyayı geri almak için Yedekler bölümünü açın.
->
-> **CSV/TSV v4:** up to **2,000,000 cells**, 100,000 logical rows, 1,000 columns and 20 MiB input/payload, subject to other limits. A mismatch in Google-exported cell values **blocks source replacement**. For XLS/ODS, complex content may change even when a verified import replaces the local original with a shortcut.
->
-> **Backups in 0.9.48:** **cleanup is MANUAL ONLY** — not automatic by age or quota. When there is not enough backup capacity, import fails promptly and **preserves the original file and existing backups**. Use **Backups → Clean expired** or explicitly remove eligible completed backups to free space. No quota wait, automatic rotation, or global import queue. Different files may be processed in parallel.
->
-> **Recovery 0.9.44:** a later **independent** opening may start a fresh import only if earlier pending Google document absence is verified; the old backup/history remain protected. Network errors, uncertain responses and concurrent retries do not authorize duplicates. **UI 0.9.45–0.9.48:** refined settings/first use, local 51-language texts, three collapsible backup panels, checkboxes reflecting selection, bulk actions in 32-item batches, visual/installer updates and RTL action insets on Home/Settings. These UI changes do not change the manual backup policy.
->
-> **Reliability:** lower-memory upload buffering, bounded remote-marker rechecks without duplicate creation, minimal **Close** screen on low-memory failures, and a shorter fixed-size home window. [native UI CI](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40121298442) and [protected alpha distribution](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40120263404) passed on earlier 0.9.48 commits; the final RTL hotfix `08dbced` has a [separate CI run](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40126683024), so consult the [current status](../../RELEASE_STATUS.md). Real Google acceptance remains pending. This is **not** a 1.0.0 release. Some content below may describe older behavior. Read the [current English README](../../../README.md) and [Portuguese user guide](../../USER_GUIDE.md) for current instructions.
-
 <details>
 <summary>🌐 Belge dili · Dil seçin</summary>
 
@@ -69,97 +57,115 @@
 
 </details>
 
-**Windows'taki yerel elektronik tablo dosyalarını doğrudan Google E-Tablolar'da açın.**
+**Windows'tan yerel elektronik tablo dosyalarını Google E-Tablolar'da açın.** ZagoSheetsWin, **Zagotools** tarafından geliştirilen, [Open in Google](https://github.com/SwatiK425/open-in-google) projesinden türetilmiş ücretsiz ve açık kaynaklı bir Windows uygulamasıdır.
 
-ZagoSheetsWin, yerel elektronik tabloları açmayı kolaylaştıran hafif bir Windows uygulamasıdır:
+**Durum: kararlı sürüm 1.0.0 — [GitHub Releases üzerinden yayımlandı](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0).** Yayımlanan uygulama, son temel sürüm olan 0.9.48'in işlevsel davranışını korur. Sürüm etiketi `4a69b10bdad5aeff52dbd316fa45377c77eeb4c4` commit'ini işaret eder. [Sürüm kaydı](../../RELEASE_1_0.md) ve [güncel teknik belgeler](../../README.md), yayımlanan sürümü açıklar.
 
-**dosyaya çift tıkla → yükle ve dönüştür → Google E-Tablolar'da aç**
+> Bu Türkçe README, 1.0.0 sürümünün İngilizce ve Brezilya Portekizcesi belgeleriyle uyumludur. Diğer dil sayfalarında eski bilgiler bulunabilir; her sayfanın sürüm bildirimini kontrol edin. Arayüzün 51 dilde sunulması, tüm çevirilerin ana dili konuşan kişilerce editoryal olarak incelendiği anlamına gelmez.
 
-Başarılı içe aktarmadan sonra uygulama, özgün yerel dosyanın yerine Google E-Tablolar belgesini açan bir İnternet kısayolu (`.url`) koyabilir ve geri yüklenebilir yerel yedeğini saklar.
+## Nasıl çalışır?
 
-Amaç, Google E-Tablolar'ın yerel elektronik tablo dosyalarını açarken yerel bir Windows uygulaması gibi çalışmasını sağlamaktır.
+Bir Google hesabına yetki verildikten ve desteklenen dosya türü Windows'ta uygulamayla ilişkilendirildikten sonra, uygulama üzerinden bir elektronik tablo açın veya dosyaya çift tıklayın:
 
-## Ne yapar?
+1. ZagoSheetsWin yerel dosyayı doğrular ve geri yüklenebilir bir yedek oluşturur.
+2. Uygulama, resmi Google Drive API aracılığıyla dosyayı içe aktarır ve yerel Google E-Tablolar biçiminde bir belgeye dönüştürür.
+3. Değiştirmeye izin verildiğinde ve doğrulama tamamlandığında uygulama **orijinal klasörde** bir `.url` internet kısayolu oluşturur ve orijinal dosyayı bu konumdan kaldırır. Geri yüklenebilir yedek, uygulamanın özel yerel depolama alanında kalır.
+4. Tarayıcı Google E-Tablolar belgesini açar. Daha sonra aynı kısayol açıldığında tekrar yükleme yapılmadan doğrudan uzak belgeye gidilir.
 
-ZagoSheetsWin, Windows'taki elektronik tablo dosyalarını Google E-Tablolar ile bütünleştirir. Desteklenen bir dosya açıldığında şunları yapabilir:
+Dosyanın kısayolla değiştirilmesi **kullanıcı tercihlerine ve güvenlik denetimlerine** bağlıdır. **CSV/TSV** için Google'dan dışa aktarılan hücre değerlerindeki farklılıklar **değiştirmeyi engeller**. **XLS/ODS ve desteklenen diğer metin dışı dönüşümlerde** elektronik tablonun bütünüyle korunması garanti edilmez: gerekli bütünlük ve uzak belge denetimleri başarılı olduğunda, eşdeğerliği kanıtlanamayan karmaşık formüller, değerler veya özellikler dönüşüm sırasında değişebilir ve orijinal dosya yine de kısayolla değiştirilebilir. **Doğrulanmış yerel yedek**, orijinal baytları geri yüklemenizi sağlar. Özellikle XLS veya ODS kullanırken **Google E-Tablolar'daki sonucu kontrol edin**. Orijinal dosyayı yerinde tutmak istiyorsanız açmadan önce **Kopya olarak içe aktar** seçeneğini kullanın. Eşitleme/ağ korumaları veya ciddi doğrulama hataları orijinal dosyanın korunmasına ya da işlemin engellenmesine yol açabilir. Windows'ta **salt okunur** olarak işaretlenmiş bir dosya kaldırılamayabilir; uygulama hata bildirir, kaynak dosyayı ve mevcut yedeği korur.
 
-- elektronik tabloyu algılamak ve doğrulamak;
-- geri yüklenebilir yedek oluşturmak;
-- Google'ın resmî API'leriyle doğrudan Google Drive'a yüklemek;
-- yerel Google E-Tablolar belgesine dönüştürmek;
-- sonucu varsayılan tarayıcıda açmak;
-- Google belgesine yerel `.url` kısayolu oluşturmak;
-- sonraki açılışlarda aynı dosyayı yeniden yüklememek.
+**Çift yönlü eşitleme yoktur**: daha sonra çevrimiçi yapılan düzenlemeler orijinal Excel/ODS/CSV/TSV dosyasına veya ilk yedeğine geri yazılmaz. ZagoSheetsWin, yerel dosya değiştiğinde uzak Google E-Tablolar belgesinin üzerine sessizce yazmaz.
 
-Drive'a elle yükleme, tarayıcıda dosya arama veya tekrar tekrar dönüştürme yok.
+## Desteklenen elektronik tablo biçimleri
 
-## Desteklenen biçimler
+| Girdi | Güncel davranış | Önemli sınırlamalar |
+|---|---|---|
+| `.xlsx` | Google E-Tablolar'a yerel biçimde içe aktarma; uygun yerel dosyalar kısayolla değiştirilebilir | VBA/makrolar desteklenmez; görsel veya işlevsel eşdeğerlik garanti edilmez |
+| `.xls` | İkili Excel dosyaları yerel olarak XLSX'e dönüştürülür; `.xls` adlı bazı HTML dışa aktarımları tablo olarak okunur | Bazı formüller, değerler ve gelişmiş özellikler değişebilir; başarılı içe aktarma orijinal dosyanın değiştirilmesine yol açabilir; orijinal baytlar yedekten geri yüklenir; VBA/makrolar korunmaz |
+| `.ods` | Gerçek OpenDocument paketleri denetlenir ve orijinal ODS baytlarıyla içe aktarılır; sondaki seyrek boş hücreler bellekte genişletilmeden işlenir | Başarılı değiştirmeye rağmen karmaşık formüller, tarihler, stiller ve birleştirilmiş hücreler değişebilir; geçersiz dosyalar veya `.ods` olarak yeniden adlandırılan HTML dosyaları reddedilir; gerçek Google ortamında uçtan uca doğrulama henüz tamamlanmamıştır |
+| `.csv` | Virgül, noktalı virgül, TAB, dikey çizgi, ilk satırda `sep=` ipucu, tek sütunlu/başlıksız metin ve değişmez hücre değerleriyle katı v4 ayrıştırıcısı | Gerçek belirsizlikte bağlama göre seçim ve önizleme sunulur; güvenli olmayan tırnaklama/düzensiz sütun sayısı reddedilir; değiştirme için uzaktan dışa aktarılan değerler eşleşmelidir |
+| `.tsv` | Tırnak içindeki/çok satırlı alanlarla metin içe aktarma ve sürümlendirilmiş yorumlama | Tek sütunlu TSV geçerli olabilir; doğrulanmış değer uyuşmazlığı değiştirmeyi engeller; eski uzak oturumlar kendi ayrıştırıcılarını ve yükleme verilerini korur |
 
-Geliştirmede hedeflenen biçimler: `.xlsx`, `.xls`, `.ods`, `.csv`, `.tsv`.
+Girdi dosyası sınırı **20 MiB** olarak kalır (normalleştirilmiş yükleme verileri de bu sınıra uymalıdır). **Yeni CSV/TSV v4 içe aktarmalarında** sınırlar **100.000 mantıksal satır, 2.000.000 hücre ve 1.000 sütundur**; v1/v2 daha düşük sınırlarını korur; v3 ve v4 aynı güncel satır/hücre sınırlarını kullanırken kendi yorumlama ve yükleme verisi kurallarını korur. Diğer biçimler, geçerli olduğu durumlarda, **50.000 satır / 500.000 hücre** sınırına tabidir. Metin alanı sınırı **32.767 karakterdir**. XML/paket sınırları yalnızca metin biçimlerinin doğrulanmasında daha yüksektir (çalışma sayfası XML'i başına 128 MiB; açılmış paket için 160 MiB); genel olarak XLS/ODS/XLSX için geçerli değildir. Başarılı içe aktarma, tam görsel/işlevsel eşdeğerlik **anlamına gelmez**. Bkz. [biçimler ve sınırlamalar](../../FORMATS_AND_LIMITS.md).
 
-Bazı biçimlerde ek uyumluluk sınırlamaları vardır. Güvenli biçimde korunamayan özellikler içeren dosyalar, sessiz veri kaybını önlemek için dikkatli işlenir.
+## Güncel içe aktarma, kurtarma ve arayüz davranışı
 
-## Windows için tasarlandı
+**Metin içe aktarma (0.9.36–0.9.41):** CSV/TSV; virgül, noktalı virgül, TAB ve dikey çizgiyi, tırnakların ve çok satırlı alanların doğru işlenmesini, tek sütunlu/başlıksız girdiyi, isteğe bağlı ilk satır `sep=` ipucunu, gerçek ayırıcı belirsizliğinde üç satırlı önizlemeyle bağlamsal seçimi ve sınırlı Windows-1252 geri dönüşünü destekler. Yorumlama ve yükleme verileri işlem başına sürümlendirilir; **mevcut uzak içe aktarmalar hiçbir zaman sessizce yeniden yorumlanmaz**. Yeni CSV/TSV içe aktarmaları girdi/yükleme boyutu ve diğer sınırlara bağlı olarak **100.000 mantıksal satır ve 2.000.000 hücre** içerebilir. **CSV/TSV'de Google'dan dışa aktarılan değerlerin uyuşmaması değiştirmeyi engeller**; karmaşık XLS/ODS dosyalarındaki eşdeğerlik farkları, ayrı 0.9.33 politikası uyarınca uyarı olarak kalır.
 
-ZagoSheetsWin, Windows'a özel geliştirilmiştir. **Birlikte aç (Open with)**, dosya türü kaydı, çift tıklamayla açma, isteğe bağlı Dosya Gezgini bütünleşmesi ve yerel Windows yükleyicisi sağlar.
+**Açık onarım (0.9.36):** **Yedekler → Diğer işlemler → Yeni bir belgeye yeniden aktar** üzerinden daha önce yanlış okunmuş CSV/TSV'nin yorumlama biçimini seçin. Uygulama doğrulanmış orijinal yedeği okur ve **ayrı bir** Google E-Tablolar belgesi oluşturur. Eski belge, kısayolu ve ilk işlem değişmeden kalır. Onarım için orijinal yedek gereklidir.
 
-Varsayılan uygulamaları kullanıcıya haber vermeden değiştirmez. Dosya ilişkilendirmeleri kullanıcının kontrolündedir.
+**Hata yönetimi (0.9.36–0.9.39):** Hata mesajları pencere küçültülüp geri getirildikten sonra görünür kalır; geç gelen ilerleme bildirimleri kesin hata durumunun üzerine yazmaz ve tanılama, mevcut denemeyi tüm geçmişten ayırır. Kalıcı olarak geçersiz bir kaynak otomatik olarak yeniden denenmez. Gerçek ayırıcı belirsizliğinde **Ayırıcı seç** işlemi vurgulanır ve önizleme sunulur. Uzak yüklemenin tamamlanıp tamamlanmadığı belirsizse **mevcut** işlem işaretçisi üzerinden mutabakat yapılır, körü körüne yeni belge oluşturulmaz; eksik bir kısayol yeniden yükleme olmadan işlem günlüğünden güvenle onarılabilir.
 
-## Tasarımdan gelen güvenlik
+**Yedekleme politikası (0.9.43):** **Temizlik yalnızca manueldir.** Süresi dolmuş veya kotaya göre silinebilecek tamamlanmış yedekler otomatik olarak kaldırılmaz; uygulama başka içe aktarmaların alan boşaltmasını da beklemez. Bir anlık görüntü kotayı aşacaksa işlem hızla başarısız olur, orijinal dosyayı korur ve kullanıcıyı uygun alanı boşaltmak için **Yedekler** bölümüne yönlendirir. **Süresi dolanları temizle** işlemi yapılandırılmış saklama süresini kullanır; tamamlanmış yedekleri seçmek/silmek açık bir kullanıcı işlemidir. Bekleyen ve doğrulanmamış yedekler korunur. Saklama süresi ve kota otomatik kaydedilir; **otomatik temizlik anahtarı yoktur**. Farklı kaynak dosyalar eş zamanlı olarak içe aktarılabilir (genel kuyruk veya dosya sayısı sınırı yoktur).
 
-Yerel dosyanın değiştirilmesi geri alınabilir bir işlemdir. Özgün dosya klasöründen kaldırılmadan önce uygulama şunları doğrular:
+**Güvenilirlik ve bellek (0.9.43):** Anlık görüntü yüklemeleri, bellekte iki tam kopya yerine tam gereken boyutta tek arabellek kullanır. Uzak onaylarda yalnızca sayısal HTTP durumu kaydedilir; belirsiz oluşturma işlemleri mevcut işlem işaretçisi üzerinden **başka belge/oturum oluşturmadan** yeniden denetlenir. Mevcut Google hesap klasörleri gereksiz GET istekleri olmadan doğrulanır. Düşük bellek hatalarında maliyetli tanılamadan kaçınılır ve **Kapat** seçeneği sunulur. Ana pencere sabit boyutludur; küçültülebilir, ancak büyütülemez veya yeniden boyutlandırılamaz. 1.0.0 sürümünün ilk istemci alanı **540 × 190 px** boyutundadır (DPI ve dile bağlı yükseklik ayarlamalarından önce).
 
-1. geri yüklenebilir bir yedeğin bulunduğunu;
-2. Google E-Tablolar belgesinin başarıyla oluşturulduğunu;
-3. yerel dosya ilişkisinin kalıcı kaydedildiğini;
-4. İnternet kısayolunun yazılıp doğrulandığını.
+**Tutarlı simge (0.9.37):** Uygulama, yükleyici, yerel pencereler, dosya ilişkilendirmeleri ve `.url` kısayolları aynı elektronik tablo simgesini kullanır. Mevcut Zagotools logoları ve kaynak projenin MIT atıfları değişmez.
 
-İşlem başarısız olursa özgün dosya korunur.
+## 0.9.44–0.9.48 sürümlerinden gelen işlevsel iyileştirmeler
 
-> Kullanıcı verilerini asla sessizce yok etme.
+**Bekleyen işlemler (0.9.44):** Tamamlanmamış yedekler **beklemede** olarak görünür. **Daha sonra bağımsız bir açılışta**, önceki işlem güvenle sürdürülmüş veya uzlaştırılmışsa ve ilgili Google belgesinin bulunmadığı doğrulanmışsa, önceki yedek, uzak ilişkilendirme ve geçmiş korunarak yeni içe aktarma başlatılabilir. Eş zamanlı açılışta, belirsiz/başarısız uzak denetimlerde veya aynı açılış içindeki yeniden denemede bu davranış tetiklenmez. Bekleyen durum, orijinal baytların atılabileceğinin kanıtı değildir.
 
-## Yedekler
+**Yeniden tasarlanan Windows arayüzü (0.9.45–0.9.47):** Tutarlı görsel başlıklar, hizalanmış denetimler, ayarlar, gelişmiş seçenekler, ilk kullanım sihirbazı, Hakkında/Lisanslar ve yedek kartları. Kurtarma kenar çubuğunda birbirinden bağımsız ve başlangıçta daraltılmış **Ayarlar**, **Kullanılan alan** ve **İpucu** bölümleri bulunur. Onay kutuları gerçekten seçilmiş satırları yansıtır; depolama ölçümleri gerçek verileri gösterir ve kota politikasını değiştirmez. 0.9.47 metin düzenlemelerinde onaylı CSV'den **mevcut 51 dilde 85 metin dizesi** kullanılmıştır; dil eklenmemiş veya kaldırılmamıştır. İlk kullanım sihirbazı üç adım olarak kalmıştır.
 
-Özgün dosyalar, kısayolla değiştirilmeden önce özel yerel yedek alanında saklanabilir. Depolama sınırı, saklama süresi ve temizleme ayarları yapılandırılabilir.
+**Son arayüz düzenlemeleri (0.9.48):** Yükleyicinin dil seçicisinin boyutları ve markalı yan paneli, yedek kenar çubuğu genişliği ve depolama göstergesi sınırları, daha küçük *gövde metni* (başlıklar değişmez), düğmelerin dikey hizası ve yerelleştirilmiş hata metinlerinin satır kaydırması. **Tümünü seç / Seçimi temizle** işlemleri yerel arayüzde 32 öğelik gruplar ve geçici dönen göstergeyle çalışır; silme koşulları değişmez. Başlıktaki gereksiz seçim denetimi kaldırılmış, satırların onay kutuları korunmuştur. Son görsel düzenlemeler ana ekran klasör simgesinin hizasını, **Diğer işlemler** okunun satır kaydırmasını ve kurtarma özetleriyle kısayol ipuçlarının başlangıç bölümlerindeki kalın yazıyı iyileştirir. Güncel RTL düzeltmesi, aynalanmış Ana ekran/Ayarlar düzenlerinde fiziksel iç boşlukları korur; dosya işleme değişmez.
 
-Yedekler ilk içe aktarılan dosyayı korur. **Çift yönlü eşitleme değildir**: Google E-Tablolar'da sonradan yapılan değişiklikler özgün elektronik tabloya geri yazılmaz.
+**Kapsam ve doğrulama:** Yayımlanan 1.0.0, [onaylanmış RTL düzeltmesi](../../implementation/rtl-insets-20261024.md) dahil 0.9.48'i temel alır. [Local core #40164076301](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076301) ve [korumalı dağıtım #40164076287](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287), sürüm commit'inde başarılı olmuştur (korumalı derlemenin ikinci denemesi). Sürüm kaydı 407 başarılı test ve çalıştırılmamış 1 test bildirir; çevrimdışı CI ve bakım sorumlusunun kayıtlı kabulü, gerçek Google ortamındaki tüm dönüşüm ve kurtarma senaryolarını kanıtlamaz. Bkz. [sürüm durumu](../../RELEASE_STATUS.md).
 
-## Gizlilik ve Google erişimi
+## Kurulum ve ilk kullanım
 
-ZagoSheetsWin, bilgisayarınızdan doğrudan Google API'leriyle iletişim kurar.
+1. [Resmi 1.0.0 sürümünden](https://github.com/zagozago/ZagoSheetsWin/releases/tag/v1.0.0) `ZagoSheetsWin-Setup-win-x64.exe`, `SHA256SUMS.txt` ve `build-info.json` dosyalarını indirin. Yayımlanan SHA-256 değerini ve derleme meta verilerini doğrulayın. Resmi korumalı derleme [40164076287 numaralı çalıştırma, 2. denemedir](https://github.com/zagozago/ZagoSheetsWin/actions/runs/40164076287). Yükleyici **Authenticode ile imzalanmamıştır**; bilinmeyen yayıncı veya itibar uyarısı görülebilir. Sağlama toplamı, yayımlanan referansla baytların eşleşmesini gösterir; yayıncı kimliğini veya kötü amaçlı yazılım bulunmadığını kanıtlamaz. Windows güvenlik özelliklerini devre dışı bırakmayın; açık kötü amaçlı yazılım tespitlerini ayrıca inceleyin.
+2. Windows 11 x64 üzerinde `ZagoSheetsWin-Setup-win-x64.exe` dosyasını çalıştırın. Kurulum kullanıcı başına yapılır; Windows varsayılanlarını elle düzenlemek gerekmez.
+3. Tarayıcı üzerinden Google yetkilendirmesini de içeren üç sayfalık ilk kullanım sihirbazını tamamlayın. Yerleşik masaüstü OAuth yapılandırmasını içeren olağan dağıtımlar için kendi Google Cloud projenizi oluşturmanız gerekmez.
+4. **Windows Ayarları → Uygulamalar → Varsayılan uygulamalar** bölümünden çift tıklayarak açmak istediğiniz desteklenen uzantılar için ZagoSheetsWin'i seçin. Uygulama seçenek olarak kaydedilir, varsayılanlarınızı sessizce değiştirmez.
+5. Önemsiz bir test tablosuyla başlayın; oluşan Sheets belgesini, yerel kısayolu, yedeği ve geri yüklemeyi doğrulayın.
 
-- Elektronik tablo içerikleri Zagotools sunucularına gönderilmez.
-- OAuth belirteçleri yerel saklanır ve Windows güvenlik mekanizmalarıyla korunur.
-- `drive.file` yetki kapsamı, erişimi uygulama aracılığıyla oluşturulan veya açılan dosyalarla sınırlar.
-- İçe aktarma süreci analiz takibi gerektirmez.
+Uygulamada üç sayfalık ilk kullanım sihirbazından ayrı, dört sayfalık yerel bir eğitim bulunur. Ana ekrandaki **Yardım** düğmesi dile özgü Zagotools URL'sini açar; **bu web sayfasının erişilebilirliği doğrulanmamıştır**. Güvenilir talimatlar için GitHub'daki sürümlendirilmiş kılavuzları kullanın. Varsayılan görünüm **açık temadır**; koyu tema seçilebilir.
 
-Gizlilik Politikası ve Kullanım Koşulları: https://zagotools.top/legal.html
+Güncel işlemler için [kullanıcı kılavuzuna](../../USER_GUIDE.md) ve [sorun gidermeye](../../TROUBLESHOOTING.md) bakın. **Bu uygulamayı kurmak için `SETUP.md` dosyasını izlemeyin:** bu dosya kaynak projenin eski PowerShell aracını belgeler.
 
-## Proje durumu
+## Yedekler ve kurtarma
 
-ZagoSheetsWin etkin biçimde geliştirilen **alfa yazılımdır**. Windows → Google E-Tablolar temel akışı çalışır. Kurulum, kurtarma, biçim uyumluluğu, uluslararasılaştırma ve kullanıcı deneyimi iyileştirilmektedir. İlk kararlı sürümden önce değişiklikler olabilir.
+Eşdeğerliği belirsiz dönüşümler dahil olmak üzere, değiştirme öncesinde orijinal baytların anlık görüntüsü saklanır. Varsayılan politika **30 günlük saklama süresi** ve **200 MB depolama kotasıdır**; kota **1.000 MB (1 GB)** düzeyine kadar yapılandırılabilir. **1.0.0'da otomatik temizlik yapılmaz** (0.9.43'te getirilen politika): kullanıcı silinecek yedekleri açıkça seçmeli veya **Süresi dolanları temizle** işlemini çalıştırmalıdır. Yaş eşiği, bu manuel işlemin uygunluk koşulunu belirler; zamanlanmış silme anlamına gelmez. Arka plan hizmeti veya kotaya göre otomatik döngü anahtarı yoktur. Saklama süresi ve kota ayarları **otomatik kaydedilir**. Dolu kota, **tamamlanmış yedekleri silmeden veya orijinali değiştirmeden yeni anlık görüntüyü engeller** ve manuel temizleme yönlendirmesi sunar. Listede sıralanabilir **Dosya, Tarih, Boyut, Durum** sütunları ve dar bir onay kutusu sütunu bulunur. **Her satırın onay kutusu yerel seçim durumunu yansıtır** (Ctrl/Shift dahil); toplu işlemler gerçekten seçilmiş satırlara uygulanır. **Tümünü seç** ve **Seçimi temizle**, arayüz iş parçacığında kısa gruplar halinde geçici dönen göstergeyle çalışır; yedeklerin uygunluk koşullarını değiştirmez. Seçili yedeklerin silinmesi onay gerektirir; bekleyen işlemler daha güçlü korumalara tabidir. Başarılı değiştirmeden sonra **Yedekler** düğmesi ve kalıcı **Bir daha gösterme** seçeneği içeren yerel onay gösterilir (aynı anda yalnızca bir onay).
+
+**Yedekler/Kurtarma** bölümünden yeni yerel hedefe geri yükleme, mevcut işlemi kopya olarak sürdürme, uygun bir değiştirmeyi tamamlama ve gizlilik açısından filtrelenmiş tanılamayı dışa aktarma yapılabilir. Sorun giderme amacıyla `%LOCALAPPDATA%\SheetsWindows` klasörünü silmeyin: kurtarma durumu burada tutulur. Kaldırıcı, yerel durumu ve Google belgelerini bilinçli olarak korur.
+
+## Google, güvenlik ve gizlilik
+
+Uygulama PKCE içeren masaüstü OAuth akışını ve Google Drive'ın `https://www.googleapis.com/auth/drive.file` kapsamını kullanır. Kullanıcı belirteçleri Windows DPAPI ile yerel olarak korunur. Elektronik tablo içerikleri Zagotools sunucusu üzerinden değil, doğrudan Google API'lerine gönderilir. Tanılama dosyaları hücre içeriklerini, OAuth belirteçlerini veya Google hesap tanımlayıcılarını içermez. Önerilen tanılama **dosya adı**, temizlenmiş yerel temel dosya adını içerebilir; paylaşmadan önce adları kontrol edin.
+
+Kaynak kodu, Swati K / [Open in Google](https://github.com/SwatiK425/open-in-google) telif hakkı ve atıfları korunarak **MIT lisansı** altında sunulur. Üçüncü taraf kitaplıkların farklı lisans koşulları olabilir; bkz. [LICENSE](../../../LICENSE), [ATTRIBUTION.md](../../../ATTRIBUTION.md), [NOTICE.md](../../../NOTICE.md) ve [üçüncü taraf bildirimleri](../../../third-party/NOTICE.md).
+
+Gizlilik ve koşullar: [Gizlilik](https://zagotools.top/legal.html#privacidade), [Koşullar](https://zagotools.top/legal.html#termos), [Lisanslar](https://zagotools.top/legal.html#licencas). Uygulamaya web yardım URL'si entegre edilmiştir ancak genel erişilebilirliği **burada doğrulanmamıştır**; şimdilik sürümlendirilmiş [belge dizinini](../../README.md) kullanın.
+
+## Güncel arayüz tercihleri
+
+Gelişmiş Seçenekler; Google istemcisi yapılandırması, klasör/eşitleme ve değiştirme onayı ile özel XLS değiştirme tercihini içerir. **Genel Biçimler ve Metin ayarları bölümü 0.9.32'de kaldırılmıştır**; beş biçimin tamamı desteklenmeye devam eder. Eski işlemler için mevcut metin tercihleri kullanılabilir; **0.9.36'da eklenen içe aktarmaya özel metin seçicisi**, girdi belirsizliğinin karar gerektirdiği durumlarda veya açık onarım sırasında gösterilir. Kaldırılan genel ayarlar bölümünü geri getirmez.
+
+## Diller ve erişilebilirlik
+
+Windows uygulaması ve yükleyici, `i18n/locales.json` içindeki kanonik T51 sırasına göre **51 dil seçeneği** sunar. Seçilen diller korunur; otomatik seçim Windows tercihlerine uyar. Arayüz ilgili diller için sağdan sola düzenleri, Windows yedek yazı tiplerini, yerel arayüz denetimlerini ve açık/koyu temaları destekler. Yerelleştirme paketleri ve otomatik denetimler, her çevirinin editoryal kalitesini belgelemez.
+
+## Proje belgeleri ve geliştirme
+
+- [Belge dizini: güncel ve tarihsel](../../README.md)
+- [Kullanıcı kılavuzu](../../USER_GUIDE.md)
+- [Güncel mimari](../../ARCHITECTURE_CURRENT.md)
+- [Resmi 1.0 sürümü ve kabul kaydı](../../RELEASE_1_0.md)
+- [Güncel 1.0.0 durumu, sürüm ve CI kanıtları](../../RELEASE_STATUS.md)
+- [0.9.36 alfa içe aktarma incelemesi ve doğrulanmış test kapsamı](../../IMPORT_REVIEW_0936.md)
+- [0.9.44–0.9.48 uygulama ve arayüz kabul kaydı](../../implementation/final-ui-20261024.md), [0.9.47 çeviri eşlemesi](../../implementation/refinement-20261024.md), [0.9.43 arka uç regresyonu](../../REGRESSION_0943.md) ve [kararlı sürüme hazırlık](../../PRE_RELEASE_CHECKLIST.md)
+- [Biçimler ve sınırlar](../../FORMATS_AND_LIMITS.md)
+- [Sorun giderme](../../TROUBLESHOOTING.md)
+- [Kararlı sürüm hazırlık kontrol listesi](../../PRE_RELEASE_CHECKLIST.md)
+- [Değişiklik günlüğü (kararlı sürüm ve tarihsel geliştirme aşamaları)](../../../CHANGELOG.md)
+- [Katkıda bulunma](../../../CONTRIBUTING.md)
+- [Tarihsel geliştirme kayıtları](../../HISTORY.md)
 
 ## Open in Google ile ilişkisi
 
-ZagoSheetsWin, [SwatiK425](https://github.com/SwatiK425) tarafından geliştirilen [Open in Google](https://github.com/SwatiK425/open-in-google) projesinden türetilmiştir. Bu proje ilk temeli ve ilhamı sağlamıştır.
-
-ZagoSheetsWin artık kendi mimarisi, yükleyicisi, arayüzü, yedekleme ve kurtarma sistemi, dosya ilişkilendirme akışı, biçim işleme özellikleri ve yerel dosyadan Google E-Tablolar'a geçiş deneyimi olan bağımsız Windows uygulamasıdır. Kaynak proje bağımsızdır; uygun genel iyileştirmeler upstream'e sunulabilir.
-
-## Açık kaynak
-
-ZagoSheetsWin ücretsiz ve açık kaynaklı yazılımdır. Özgün Open in Google kodunun atıf ve lisans koşulları korunur; ZagoSheetsWin / Zagotools geliştirmeleri ayrıca belirtilir.
-
-- [LICENSE](../../../LICENSE)
-- [ATTRIBUTION.md](../../../ATTRIBUTION.md)
-- [NOTICE.md](../../../NOTICE.md)
-- [third-party/NOTICE.md](../../../third-party/NOTICE.md)
-
-## Lisans
-
-MIT Lisansı. Ayrıntılar için [LICENSE](../../../LICENSE).
+**Swati K (SwatiK425)** tarafından geliştirilen **[Open in Google](https://github.com/SwatiK425/open-in-google)** projesine dayanır / ondan türetilmiştir. Denetlenen kaynak proje referansı `124419b9ffce1f42c696ab9068fa9db6a4a9c199` şeklindedir. ZagoSheetsWin, yerel C#/.NET Windows uygulaması, kurtarma günlüğü, yükleyici ve Google E-Tablolar entegrasyonu ile bağımsız bir gelişimdir. Kaynak proje bağımsızdır ve bu fork'u desteklediği ileri sürülmez.
 
 ---
 
-**ZagoSheetsWin — bir Zagotools projesi**
-
-Gerçek sorunlar için küçük yazılımlar.
+**ZagoSheetsWin — Zagotools.** Gerçek sorunlar için küçük yazılımlar.
